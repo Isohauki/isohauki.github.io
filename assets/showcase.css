@@ -33,3 +33,7 @@
     }
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.showcase, .release-page) { scroll-behavior: smooth; }
+}
