@@ -37,3 +37,10 @@
 @media (prefers-reduced-motion: no-preference) {
   html:has(.showcase, .release-page) { scroll-behavior: smooth; }
 }
+
+.feature figure img {
+  width: min(100%, 22rem);
+  margin-inline: auto;
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 32px #08111c99;
+}
