@@ -1,2 +1,5 @@
-# isohauki.github.io
-MelkoIsohauki Labs • Judo Pulse website and support
+# Melkoisohauki Labs
+
+Finnish and English website for Judo Pulse.
+
+https://isohauki.github.io/
