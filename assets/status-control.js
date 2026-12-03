@@ -1,10 +1,10 @@
+
 'use strict';
 
 const modes=new Set(['normal','restricted','history-paused','maintenance','update-required','support-ended']);
 const reasons=new Set(['none','source-load','maintenance','safety','compatibility','support']);
 const fields=new Set(['schema','revision','issuedAt','expiresAt','mode','reason','minVersionCode','generalMs','pdfMs','message']);
 const numberFields=new Set(['schema','revision','minVersionCode','generalMs','pdfMs']);
-const maxValidity=86_400_000;
 
 function flatObject(raw,keys,numeric=new Set()){
  const object=JSON.parse(raw);
@@ -51,8 +51,9 @@ function readPayload(raw){
  const p=flatObject(raw,fields,numberFields);
  if(p.schema!==1||!Number.isSafeInteger(p.revision)||p.revision<1||!modes.has(p.mode)||!reasons.has(p.reason))
   throw Error('Invalid schema, revision or mode');
- const issued=utc(p.issuedAt),expires=utc(p.expiresAt),message=p.message??'';
- if(issued>=expires||expires-issued>maxValidity||message.length>160||/[<>\p{Cc}\p{Cf}]/u.test(message)||message.includes('://')
+ utc(p.issuedAt);
+ const message=p.message??'';
+ if(message.length>160||/[<>\p{Cc}\p{Cf}]/u.test(message)||message.includes('://')
     ||(p.mode==='normal')!==(p.reason==='none')||p.mode==='normal'&&message)throw Error('Invalid control fields');
  const update=p.mode==='update-required',restricted=p.mode==='restricted';
  if(Object.hasOwn(p,'minVersionCode')!==update
@@ -61,10 +62,10 @@ function readPayload(raw){
     ||restricted&&(p.generalMs??5000)===5000&&(p.pdfMs??15000)===15000
     ||p.generalMs!==undefined&&(p.generalMs<5000||p.generalMs>120000)
     ||p.pdfMs!==undefined&&(p.pdfMs<15000||p.pdfMs>300000))throw Error('Invalid control limits');
- return {...p,issued,expires};
+ return p;
 }
 
-async function verifyEnvelope(raw,pinnedPublicKey,now=Date.now(),prior=null){
+async function readSignedEnvelope(raw,pinnedPublicKey){
  if(!pinnedPublicKey||typeof raw!=='string'||new TextEncoder().encode(raw).length>4096)throw Error('Policy unavailable');
  const envelope=flatObject(raw,new Set(['payload','signature']));
  if(typeof envelope.payload!=='string'||typeof envelope.signature!=='string')throw Error('Invalid control envelope');
@@ -73,13 +74,31 @@ async function verifyEnvelope(raw,pinnedPublicKey,now=Date.now(),prior=null){
  const key=await crypto.subtle.importKey('spki',decode64(pinnedPublicKey),{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
  if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,signature,payload))throw Error('Invalid control signature');
  const p=readPayload(new TextDecoder('utf-8',{fatal:true}).decode(payload));
- if(p.issued>now+300_000||p.expires<=now||prior&&now+300_000<prior.clock)throw Error('Control freshness');
- if(prior&&(p.revision<prior.revision||p.revision===prior.revision&&envelope.payload!==prior.payload))
-  throw Error('Control replay');
- return {...p,payload:envelope.payload,clock:Math.max(now,prior?.clock||0)};
+ return {...p,payload:envelope.payload};
 }
 
-if(typeof module==='object')module.exports={readPayload,verifyEnvelope};
+async function verifyEnvelope(raw,pinnedPublicKey,prior=null){
+ const p=await readSignedEnvelope(raw,pinnedPublicKey);
+ if(prior&&(p.revision<prior.revision||p.revision===prior.revision&&p.payload!==prior.payload))throw Error('Control replay');
+ return p;
+}
+
+async function readPolicyResponse(response){
+ if(!response.ok||Number(response.headers.get('content-length'))>4096||!response.body)throw Error('Policy response');
+ const reader=response.body.getReader();
+ const bytes=new Uint8Array(4096);
+ let length=0;
+ for(;;){
+  const {done,value}=await reader.read();
+  if(done)break;
+  if(length+value.byteLength>bytes.length){await reader.cancel();throw Error('Policy response size');}
+  bytes.set(value,length);
+  length+=value.byteLength;
+ }
+ return new TextDecoder('utf-8',{fatal:true}).decode(bytes.subarray(0,length));
+}
+
+if(typeof module==='object')module.exports={readPayload,readSignedEnvelope,verifyEnvelope,readPolicyResponse};
 else void (async()=>{
  const root=document.getElementById('service-status');
  if(!root)return;
@@ -105,37 +124,45 @@ else void (async()=>{
   :{'source-load':'Source load',maintenance:'Maintenance',safety:'Safety measures',compatibility:'Compatibility',support:'Support change'};
  const title=root.querySelector('[data-policy-title]'),detail=root.querySelector('[data-policy-detail]');
  const storageKey='jp-published-control',previous=detail.textContent;
- let prior=null;
- try{prior=JSON.parse(localStorage.getItem(storageKey));}catch(_){}
+ let prior=null,current=null;
+ function paint(policy,cached){
+  if(!policy){
+   title.textContent=fi?'Tilaa ei voitu varmentaa':'Status unavailable';
+   detail.textContent=previous;
+   return;
+  }
+  const [label,effect]=labels[policy.mode];
+  const cacheNote=cached?(fi?'Uutta tilaa ei voitu varmentaa. Näytetään viimeksi varmennettu tila.':'The check failed. Showing the last verified status.'):'';
+  title.textContent=label;
+  detail.textContent=[effect+(policy.minVersionCode?' '+policy.minVersionCode+'.':''),reasonLabels[policy.reason],policy.message,cacheNote].filter(Boolean).join(' ');
+ }
+ async function restore(){
+  try{
+   const saved=localStorage.getItem(storageKey);
+   // Older site versions stored the signed envelope alongside its parsed revision.
+   const envelope=saved&&JSON.parse(saved).envelope||saved;
+   const policy=await verifyEnvelope(envelope,pinnedPublicKey,prior);
+   prior=policy;
+   current=policy;
+  }catch(_){}
+ }
+ await restore();
  async function loadPolicy(){
   try{
    const response=await fetch('/judopulse/control.json',{credentials:'omit',redirect:'error',cache:'no-cache',
     referrerPolicy:'no-referrer',signal:AbortSignal.timeout(6500)});
-   if(!response.ok||Number(response.headers.get('content-length'))>4096)throw Error('Policy response');
-   const reader=response.body.getReader();
-   const chunks=[];
-   let length=0;
-   for(;;){
-    const {done,value}=await reader.read();
-    if(done)break;
-    length+=value.byteLength;
-    if(length>4096){await reader.cancel();throw Error('Policy response size');}
-    chunks.push(value);
-   }
-   const bytes=new Uint8Array(length);
-   let offset=0;
-   for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length;}
-   const policy=await verifyEnvelope(new TextDecoder('utf-8',{fatal:true}).decode(bytes),pinnedPublicKey,Date.now(),prior);
-   prior={revision:policy.revision,payload:policy.payload,clock:policy.clock};
-   try{localStorage.setItem(storageKey,JSON.stringify(prior));}catch(_){}
-   const [label,effect]=labels[policy.mode];
-   title.textContent=label;
-   detail.textContent=[effect+(policy.minVersionCode?' '+policy.minVersionCode+'.':''),reasonLabels[policy.reason],policy.message].filter(Boolean).join(' ');
-   setTimeout(()=>{if(policy.expires<=Date.now()){title.textContent=fi?'Tilaa ei voitu varmentaa':'Status unavailable';detail.textContent=previous;}},Math.max(1,policy.expires-Date.now()));
-  }catch(_){
-   title.textContent=fi?'Tilaa ei voitu varmentaa':'Status unavailable';
-   detail.textContent=previous;
-  }
+   const envelope=await readPolicyResponse(response);
+   const accept=async()=>{
+    await restore();
+    current=await verifyEnvelope(envelope,pinnedPublicKey,prior);
+    prior=current;
+    try{localStorage.setItem(storageKey,envelope);}catch(_){}
+   };
+   if(navigator.locks)await navigator.locks.request(storageKey,accept);
+   else await accept();
+   paint(current,false);
+  }catch(_){await restore();paint(current,true);}
  }
  await loadPolicy();
 })();
+
