@@ -1,4 +1,4 @@
-# Melkoisohauki Labs
+# Judo Pulse
 
 Finnish and English website for Judo Pulse.
 
