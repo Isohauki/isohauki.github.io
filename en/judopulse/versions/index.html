@@ -1,16 +1,309 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Key changes in Judo Pulse for Android."><meta name="theme-color" content="#08111c"><meta name="referrer" content="no-referrer"><title>Release notes · Melkoisohauki Labs</title><link rel="icon" href="../../../assets/judo-pulse.png"><link rel="stylesheet" href="../../../assets/site.css"><link rel="stylesheet" href="../../../assets/showcase.css"></head>
-<body><a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap bar"><a class="brand" href="/en/judopulse/">Judo Pulse</a><nav aria-label="Main navigation"><a href="../../../en/judopulse/">Judo Pulse</a><a href="../../../en/judopulse/support/">Support</a><a href="../../../en/judopulse/versions/" aria-current="page">Release notes</a></nav><a class="lang" lang="fi" hreflang="fi" href="../../../judopulse/versions/">Suomi</a></div></header>
-<main id="main" class="wrap release-page"><section class="hero "><div><h1>Release notes</h1><p class="lede">Key changes in Judo Pulse for Android.</p></div></section><nav class="release-index" aria-label="Jump to version"><a href="#release-0.7.1">0.7.1</a><a href="#release-0.7.0">0.7.0</a><a href="#release-0.6.4">0.6.4</a><a href="#release-0.6.3">0.6.3</a><a href="#release-0.6.2">0.6.2</a><a href="#release-0.6.1">0.6.1</a><a href="#release-0.6.0">0.6.0</a><a href="#release-0.5.1">0.5.1</a><a href="#release-0.5.0">0.5.0</a><a href="#release-0.4.7">0.4.7</a></nav><div class="stack">
-<article class="panel release-entry" id="release-0.7.1" aria-labelledby="heading-0.7.1"><h2 id="heading-0.7.1">0.7.1</h2><div class="release-notes"><div><h3>Added</h3><p>Date-range search for saved club history and manual review of athlete matches. Links to the official site and privacy policy.</p></div><div><h3>Fixed</h3><p>Settings dialogs and handling of background search status and cancellation.</p></div></div></article>
-<article class="panel release-entry" id="release-0.7.0" aria-labelledby="heading-0.7.0"><h2 id="heading-0.7.0">0.7.0</h2><div class="release-notes"><div><h3>Added</h3><p>Judoka and club hubs, head-to-head comparison, published entry lists and optional background search.</p></div><div><h3>Fixed</h3><p>Long competition histories open faster. Incomplete brackets preserve previously confirmed bouts.</p></div></div></article>
-<article class="panel release-entry" id="release-0.6.4" aria-labelledby="heading-0.6.4"><h2 id="heading-0.6.4">0.6.4</h2><div class="release-notes"><div><h3>Added</h3><p>Search in the coach view’s club picker.</p></div><div><h3>Fixed</h3><p>The club picker stays open during live updates. Published comparison scores appear on result cards.</p></div></div></article>
-<article class="panel release-entry" id="release-0.6.3" aria-labelledby="heading-0.6.3"><h2 id="heading-0.6.3">0.6.3</h2><div class="release-notes"><div><h3>Added</h3><p>Swipe back, category status and published upcoming bouts in the results view.</p></div><div><h3>Fixed</h3><p>Club selection survives language changes. Mat-specific video buttons are recognised.</p></div></div></article>
-<article class="panel release-entry" id="release-0.6.2" aria-labelledby="heading-0.6.2"><h2 id="heading-0.6.2">0.6.2</h2><div class="release-notes"><div><h3>Added</h3><p>Support for a legacy bout format in competition history.</p></div><div><h3>Fixed</h3><p>Faster history loading and screen changes.</p></div></div></article>
-<article class="panel release-entry" id="release-0.6.1" aria-labelledby="heading-0.6.1"><h2 id="heading-0.6.1">0.6.1</h2><div class="release-notes"><div><h3>Added</h3><p>Per-athlete reminders, per-widget settings and comparison for the next published bout on a mat.</p></div><div><h3>Fixed</h3><p>Cancelled history searches retain their progress. Widget state carries over on upgrade.</p></div></div></article>
-<article class="panel release-entry" id="release-0.6.0" aria-labelledby="heading-0.6.0"><h2 id="heading-0.6.0">0.6.0</h2><div class="release-notes"><div><h3>Added</h3><p>Bout reminders, home screen widget, mat view and published video links.</p></div><div><h3>Fixed</h3><p>Existing profiles, favourites and settings are preserved during the database upgrade.</p></div></div></article>
-<article class="panel release-entry" id="release-0.5.1" aria-labelledby="heading-0.5.1"><h2 id="heading-0.5.1">0.5.1</h2><div class="release-notes"><div><h3>Added</h3><p>LIVE indicator and bout counts confirmed from brackets.</p></div><div><h3>Fixed</h3><p>Automatic bracket updates continue when switching screens.</p></div></div></article>
-<article class="panel release-entry" id="release-0.5.0" aria-labelledby="heading-0.5.0"><h2 id="heading-0.5.0">0.5.0</h2><div class="release-notes"><div><h3>Added</h3><p>Open athlete tracking from the bout queue. Encrypted local competition storage and offline access to saved results.</p></div></div></article>
-<article class="panel release-entry" id="release-0.4.7" aria-labelledby="heading-0.4.7"><h2 id="heading-0.4.7">0.4.7</h2><div class="release-notes"><div><h3>Added</h3><p>Competition search, favourites, coach view and bout tracking in five languages.</p></div></div></article>
-</div></main>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Key changes in Judo Pulse for Android."><meta name="theme-color" content="#08111c"><meta name="referrer" content="no-referrer"><title>Release notes · Melkoisohauki Labs</title><link rel="icon" href="../../../assets/judo-pulse.png"><link rel="stylesheet" href="../../../assets/site.css"><link rel="stylesheet" href="../../../assets/release-timeline.css"><script src="../../../assets/release-timeline.js" defer></script></head>
+<body class="release-site"><a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap bar"><a class="brand" href="/en/judopulse/">Judo Pulse</a><nav aria-label="Main navigation"><a href="../../../en/judopulse/">Judo Pulse</a><a href="../../../en/judopulse/support/">Support</a><a href="../../../en/judopulse/versions/" aria-current="page">Release notes</a></nav><a class="lang" lang="fi" hreflang="fi" href="../../../judopulse/versions/">Suomi</a></div></header>
+<main id="main" class="release-history" tabindex="-1">
+  <header class="release-intro">
+    <h1>Release notes</h1>
+    <p class="lede">Key changes in Judo Pulse for Android.</p>
+  </header>
+  <ol class="release-timeline" role="list">
+    <li class="release-item latest">
+      <details class="release-entry" open>
+        <summary class="release-summary" id="heading-0.7.1">
+          <span class="release-number">0.7.1</span>
+          <span class="release-title">Club history search and refinements</span>
+          <span class="release-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="release-body">
+          <span class="release-anchor" id="release-0.7.1" aria-hidden="true"></span>
+          <div class="release-category">
+            <h2>New features</h2>
+            <ul>
+              <li>Search club history by date using data already saved in the app.</li>
+              <li>Review unmatched athlete records: link a record to an existing profile, dismiss a suggestion, or undo a link. The original source data is preserved.</li>
+            </ul>
+          </div>
+          <div class="release-category">
+            <h2>Improvements</h2>
+            <ul>
+              <li>The app links directly to the official website and privacy policy.</li>
+              <li>If competition data updates are restricted, for example during maintenance, you can check their status on the website.</li>
+            </ul>
+          </div>
+          <div class="release-category">
+            <h2>Bug fixes</h2>
+            <ul>
+              <li>Fixed settings dialogs, including language selection.</li>
+              <li>Fixed how background history searches report their status and handle cancellation.</li>
+            </ul>
+          </div>
+          <a class="release-permalink" href="#release-0.7.1">Link to version 0.7.1</a>
+        </div>
+      </details>
+    </li>
+    <li class="release-item">
+      <details class="release-entry">
+        <summary class="release-summary" id="heading-0.7.0">
+          <span class="release-number">0.7.0</span>
+          <span class="release-title">Judoka, clubs and the competition archive</span>
+          <span class="release-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="release-body">
+          <span class="release-anchor" id="release-0.7.0" aria-hidden="true"></span>
+          <div class="release-category">
+            <h2>New features</h2>
+            <ul>
+              <li>The Judoka hub lets you open a profile without adding the athlete to favourites, see past opponents and compare two judoka head-to-head.</li>
+              <li>The Club hub shows athletes, results and statistics from saved data, even without an ongoing competition.</li>
+              <li>Browse published competition entries and filter by name, club or category.</li>
+              <li>History searches can run in the background when enabled in settings.</li>
+            </ul>
+          </div>
+          <div class="release-category">
+            <h2>Improvements</h2>
+            <ul>
+              <li>The archive is no longer limited to 60 events.</li>
+              <li>Long histories show the first results sooner and load the rest in stages.</li>
+            </ul>
+          </div>
+          <div class="release-category">
+            <h2>Bug fixes</h2>
+            <ul>
+              <li>Incomplete brackets no longer overwrite previously confirmed bout information.</li>
+            </ul>
+          </div>
+          <a class="release-permalink" href="#release-0.7.0">Link to version 0.7.0</a>
+        </div>
+      </details>
+    </li>
+    <li class="release-item">
+      <details class="release-entry">
+        <summary class="release-summary" id="heading-0.6.4">
+          <span class="release-number">0.6.4</span>
+          <span class="release-title">Club selection and results for ongoing categories</span>
+          <span class="release-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="release-body">
+          <span class="release-anchor" id="release-0.6.4" aria-hidden="true"></span>
+          <div class="release-category">
+            <h2>New features</h2>
+            <ul>
+              <li>Added search to the club picker in the coach view.</li>
+            </ul>
+          </div>
+          <div class="release-category">
+            <h2>Improvements</h2>
+            <ul>
+              <li>Result cards show bout results and published comparison scores for ongoing categories when the source provides readable data.</li>
+            </ul>
+          </div>
+          <div class="release-category">
+            <h2>Bug fixes</h2>
+            <ul>
+              <li>The club picker stays open during automatic live updates.</li>
+              <li>Previously confirmed results are preserved when a source update is incomplete.</li>
+            </ul>
+          </div>
+          <a class="release-permalink" href="#release-0.6.4">Link to version 0.6.4</a>
+        </div>
+      </details>
+    </li>
+    <li class="release-item">
+      <details class="release-entry">
+        <summary class="release-summary" id="heading-0.6.3">
+          <span class="release-number">0.6.3</span>
+          <span class="release-title">Easier navigation and clearer results</span>
+          <span class="release-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="release-body">
+          <span class="release-anchor" id="release-0.6.3" aria-hidden="true"></span>
+          <div class="release-category">
+            <h2>New features</h2>
+            <ul>
+              <li>Swipe to return to the previous screen.</li>
+              <li>The results view shows category status and published upcoming bouts.</li>
+            </ul>
+          </div>
+          <div class="release-category">
+            <h2>Bug fixes</h2>
+            <ul>
+              <li>The coach view remembers the selected club when you change languages.</li>
+              <li>The app recognises video links for individual mats.</li>
+            </ul>
+          </div>
+          <a class="release-permalink" href="#release-0.6.3">Link to version 0.6.3</a>
+        </div>
+      </details>
+    </li>
+    <li class="release-item">
+      <details class="release-entry">
+        <summary class="release-summary" id="heading-0.6.2">
+          <span class="release-number">0.6.2</span>
+          <span class="release-title">Faster competition history</span>
+          <span class="release-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="release-body">
+          <span class="release-anchor" id="release-0.6.2" aria-hidden="true"></span>
+          <div class="release-category">
+            <h2>Improvements</h2>
+            <ul>
+              <li>Competition history loads in stages and heavier database work runs in the background.</li>
+              <li>Button taps give clearer feedback.</li>
+              <li>Competition history supports more legacy bout result formats.</li>
+            </ul>
+          </div>
+          <div class="release-category">
+            <h2>Bug fixes</h2>
+            <ul>
+              <li>Fixed slowdowns and reduced black flashes when switching screens.</li>
+            </ul>
+          </div>
+          <a class="release-permalink" href="#release-0.6.2">Link to version 0.6.2</a>
+        </div>
+      </details>
+    </li>
+    <li class="release-item">
+      <details class="release-entry">
+        <summary class="release-summary" id="heading-0.6.1">
+          <span class="release-number">0.6.1</span>
+          <span class="release-title">Personal reminders and widget settings</span>
+          <span class="release-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="release-body">
+          <span class="release-anchor" id="release-0.6.1" aria-hidden="true"></span>
+          <div class="release-category">
+            <h2>New features</h2>
+            <ul>
+              <li>Set reminders for individual athletes and adjust settings separately for each widget.</li>
+              <li>Compare the athletes in the next published bout from the mat view.</li>
+            </ul>
+          </div>
+          <div class="release-category">
+            <h2>Improvements</h2>
+            <ul>
+              <li>History searches reuse previously saved data and avoid unnecessary repeat requests.</li>
+            </ul>
+          </div>
+          <div class="release-category">
+            <h2>Bug fixes</h2>
+            <ul>
+              <li>History checks keep their place when interrupted.</li>
+              <li>Widget state is preserved when the app is updated.</li>
+            </ul>
+          </div>
+          <a class="release-permalink" href="#release-0.6.1">Link to version 0.6.1</a>
+        </div>
+      </details>
+    </li>
+    <li class="release-item">
+      <details class="release-entry">
+        <summary class="release-summary" id="heading-0.6.0">
+          <span class="release-number">0.6.0</span>
+          <span class="release-title">Bout reminders, widget and Tatami Live</span>
+          <span class="release-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="release-body">
+          <span class="release-anchor" id="release-0.6.0" aria-hidden="true"></span>
+          <div class="release-category">
+            <h2>New features</h2>
+            <ul>
+              <li>Bout reminders let you know when a bout is approaching. A compatible watch can mirror them using your phone’s notification settings.</li>
+              <li>The Android home screen widget shows the status of the bout you are following.</li>
+              <li>The mat view groups published bout queues by mat.</li>
+              <li>Published video links open from the app.</li>
+            </ul>
+          </div>
+          <div class="release-category">
+            <h2>Improvements</h2>
+            <ul>
+              <li>Database updates preserve existing profiles, favourites and settings.</li>
+            </ul>
+          </div>
+          <a class="release-permalink" href="#release-0.6.0">Link to version 0.6.0</a>
+        </div>
+      </details>
+    </li>
+    <li class="release-item">
+      <details class="release-entry">
+        <summary class="release-summary" id="heading-0.5.1">
+          <span class="release-number">0.5.1</span>
+          <span class="release-title">Clearer live status</span>
+          <span class="release-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="release-body">
+          <span class="release-anchor" id="release-0.5.1" aria-hidden="true"></span>
+          <div class="release-category">
+            <h2>New features</h2>
+            <ul>
+              <li>A LIVE indicator identifies ongoing competitions.</li>
+              <li>The app shows bracket-confirmed bout counts when available.</li>
+            </ul>
+          </div>
+          <div class="release-category">
+            <h2>Improvements</h2>
+            <ul>
+              <li>Completed categories are no longer fetched on every automatic update.</li>
+            </ul>
+          </div>
+          <div class="release-category">
+            <h2>Bug fixes</h2>
+            <ul>
+              <li>Bracket results continue to refresh when you switch screens.</li>
+              <li>Fixed an issue with saving data on the device.</li>
+            </ul>
+          </div>
+          <a class="release-permalink" href="#release-0.5.1">Link to version 0.5.1</a>
+        </div>
+      </details>
+    </li>
+    <li class="release-item">
+      <details class="release-entry">
+        <summary class="release-summary" id="heading-0.5.0">
+          <span class="release-number">0.5.0</span>
+          <span class="release-title">Saved results, even offline</span>
+          <span class="release-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="release-body">
+          <span class="release-anchor" id="release-0.5.0" aria-hidden="true"></span>
+          <div class="release-category">
+            <h2>New features</h2>
+            <ul>
+              <li>Competition data is stored in an encrypted database on the device. Saved results can be browsed offline.</li>
+              <li>Open an athlete’s bout tracking directly from the bout queue.</li>
+            </ul>
+          </div>
+          <div class="release-category">
+            <h2>Improvements</h2>
+            <ul>
+              <li>Readable brackets are the primary source for results.</li>
+              <li>The app combines overlapping requests.</li>
+            </ul>
+          </div>
+          <a class="release-permalink" href="#release-0.5.0">Link to version 0.5.0</a>
+        </div>
+      </details>
+    </li>
+    <li class="release-item">
+      <details class="release-entry">
+        <summary class="release-summary" id="heading-0.4.7">
+          <span class="release-number">0.4.7</span>
+          <span class="release-title">The basics of competition tracking</span>
+          <span class="release-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="release-body">
+          <span class="release-anchor" id="release-0.4.7" aria-hidden="true"></span>
+          <div class="release-category">
+            <h2>Features in this version</h2>
+            <ul>
+              <li>Find judo competitions, add athletes to favourites and follow their bout order, mat and assigned side colour when available.</li>
+              <li>The coach view groups bouts from the same club.</li>
+              <li>Languages: Finnish, English, Swedish, Estonian and Russian.</li>
+            </ul>
+          </div>
+          <a class="release-permalink" href="#release-0.4.7">Link to version 0.4.7</a>
+        </div>
+      </details>
+    </li>
+  </ol>
+</main>
 <footer class="footer"><div class="wrap foot"><strong>Melkoisohauki Labs</strong><nav aria-label="Footer"><a href="../../../en/judopulse/support/">Support</a><a href="../../../en/judopulse/privacy/">Privacy policy</a></nav></div></footer></body></html>
