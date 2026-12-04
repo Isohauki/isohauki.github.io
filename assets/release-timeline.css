@@ -1,6 +1,7 @@
 .release-history {
-  width: min(42rem, calc(100% - 1.75rem));
+  width: min(800px, calc(100% - 3rem));
   min-width: 0;
+  margin-inline: auto;
   padding-block: clamp(2.25rem, 6vw, 4.5rem);
 }
 
@@ -15,7 +16,7 @@
 .release-timeline {
   position: relative;
   margin: 0;
-  padding: 0 0 0 .95rem;
+  padding: 0;
   list-style: none;
 }
 .release-item { position: relative; min-width: 0; }
