@@ -61,9 +61,14 @@ figcaption { margin-top:13px; color:var(--muted); font-size:.83rem; line-height:
 @keyframes feature-in { from { opacity:.55; } }
 .feature-copy h3 { font-size:clamp(1.67rem,3.4vw,3rem); font-weight:740; letter-spacing:-.05em; line-height:1.12; text-wrap:balance; }
 .feature-copy p { color:var(--muted); font-size:clamp(1rem,1.35vw,1.13rem); line-height:1.6; margin-top:17px; max-width:41ch; }
+.feature-image-links { display:flex; flex-wrap:wrap; gap:8px; margin-top:21px; }
+.feature-image-links a { display:inline-flex; align-items:center; min-height:44px; padding:7px 12px; border:1px solid #455368; border-radius:8px; color:var(--muted); font-size:.9rem; font-weight:660; text-decoration:none; }
+.feature-image-links a:hover { border-color:var(--muted); color:var(--text); }
+.feature-image-links a[aria-current="true"] { border-color:#ff6978; color:#ff8994; background:#2b1c2a; }
 .feature-figure { width:min(260px,100%); justify-self:center; }
-.feature-screen { border:1px solid #455368; padding:4px; border-radius:20px; background:#0b1019; overflow:hidden; }
-.feature-screen img { width:100%; border-radius:15px; }
+.feature-screen { aspect-ratio:260 / 538; display:grid; place-items:center; }
+.feature-screen img { width:100%; height:auto; border:1px solid #455368; padding:4px; border-radius:20px; background:#0b1019; }
+.feature-figure figcaption { min-height:4.2em; }
 
 .service { margin-bottom:56px; }
 #service-status { border-top:1px solid var(--line); padding-block:30px 0; color:var(--muted); }

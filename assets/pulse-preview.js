@@ -46,3 +46,22 @@ if (featureTabs.length && panels.every(Boolean)) {
   });
   selectFeature(Math.max(0, initial), false);
 }
+
+for (const panel of panels) {
+  const links = Array.from(panel.querySelectorAll('[data-feature-image]'));
+  const image = panel.querySelector('.feature-screen img');
+  const caption = panel.querySelector('figcaption');
+  links[0].setAttribute('aria-current', 'true');
+  for (const link of links) {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (link.getAttribute('aria-current') === 'true') return;
+      for (const choice of links) choice.removeAttribute('aria-current');
+      link.setAttribute('aria-current', 'true');
+      image.alt = link.dataset.alt;
+      image.src = link.href;
+      caption.textContent = link.dataset.caption;
+    });
+  }
+}
