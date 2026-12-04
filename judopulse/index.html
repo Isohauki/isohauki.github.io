@@ -8,8 +8,8 @@
   <meta name="referrer" content="no-referrer">
   <title>Judo Pulse · Melkoisohauki Labs</title>
   <link rel="icon" href="../assets/judo-pulse.png">
-  <link rel="stylesheet" href="../assets/pulse-preview.css?v=feature-photos">
-  <script src="../assets/pulse-preview.js?v=feature-photos" defer></script>
+  <link rel="stylesheet" href="../assets/pulse-preview.css?v=feature-guide">
+  <script src="../assets/pulse-preview.js?v=feature-guide" defer></script>
   <script src="../assets/status-control.js" defer></script>
 </head>
 <body>
@@ -40,43 +40,221 @@
         <a id="tab-kilpailut" href="#feature-kilpailut" data-feature-tab>Kilpailut</a>
         <a id="tab-judokat" href="#feature-judokat" data-feature-tab>Judokat</a>
         <a id="tab-seurat" href="#feature-seurat" data-feature-tab>Seurat</a>
+        <a id="tab-tyokalut" href="#feature-tyokalut" data-feature-tab>Työkalut</a>
       </div>
       <div class="feature-stack">
-      <article class="feature-panel" id="feature-kilpailut" data-feature-panel>
-        <div class="feature-copy"><h3>Tulokset ja sijoitukset</h3><p>Seuraa kisapäivänä ottelujonoa, tatamia ja judogin väriä. Kun kilpailu on ohi, selaa sarjojen sijoituksia ja julkaistuja tuloksia.</p>
-          <div class="feature-image-links" role="group" aria-label="Sovelluskuvat">
-            <a href="../assets/demo/kilpailut.png" data-feature-image data-caption="Päättyneen kilpailun tulokset · Esimerkkiaineisto" data-alt="Päättyneen esimerkkikilpailun tulossivu, jossa näkyvät sarjan sijoitukset">Tulokset</a>
-            <a href="../assets/demo/otteluhistoria-fi.png" data-feature-image data-caption="Judokan ottelut ja tulokset päättyneessä esimerkkikilpailussa · Esimerkkiaineisto" data-alt="Judokan ottelut ja tulokset päättyneessä esimerkkikilpailussa">Otteluhistoria</a>
+      <article class="feature-panel" id="feature-kilpailut" data-feature-panel aria-label="Kilpailut">
+        <details class="feature-detail" name="feature-kilpailut" open>
+          <summary><span class="feature-title">Kilpailut ja ilmoittautuneet</span><span class="feature-toggle" aria-hidden="true"></span></summary>
+          <div class="feature-detail-body">
+            <div class="feature-copy">
+              <p>Selaa tulevia, käynnissä olevia ja päättyneitä judokilpailuja. Tutustu kilpailujen perustietoihin, sarjoihin ja julkaistuihin ilmoittautumislistoihin jo ennen kilpailun alkua. Osallistujia voi tarkastella esimerkiksi seuran tai kilpailusarjan mukaan.</p>
+              <div class="feature-image-links" role="group" aria-label="Sovelluskuvat">
+                <a href="../assets/features/01-kilpailulista-tulevat.png" data-feature-image data-caption="Selaa tulevia judokilpailuja päivämäärän ja paikkakunnan mukaan." data-alt="Tulevien judokilpailujen lista päivämäärineen ja paikkakuntineen." data-width="1080" data-height="2400">Kilpailulista</a>
+                <a href="../assets/features/02-ilmoittautuneet-testiaineisto.png" data-feature-image data-caption="Kilpailuun ilmoittautuneet judokat ja sarjat ennen kilpailun alkua. · Esimerkkiaineisto" data-alt="Kilpailun ilmoittautuneet judokat ryhmiteltyinä sarjoittain." data-width="1080" data-height="2399">Ilmoittautuneet</a>
+              </div>
+            </div>
+            <figure class="feature-figure has-alternatives">
+              <div class="feature-screen"><img src="../assets/features/01-kilpailulista-tulevat.png" width="1080" height="2400" alt="Tulevien judokilpailujen lista päivämäärineen ja paikkakuntineen." loading="lazy" decoding="async"></div>
+              <figcaption aria-live="polite">Selaa tulevia judokilpailuja päivämäärän ja paikkakunnan mukaan.</figcaption>
+            </figure>
           </div>
-        </div>
-        <figure class="feature-figure">
-          <div class="feature-screen"><img src="../assets/demo/kilpailut.png" width="1080" height="2280" alt="Päättyneen esimerkkikilpailun tulossivu, jossa näkyvät sarjan sijoitukset" loading="lazy" decoding="async"></div>
-          <figcaption aria-live="polite">Päättyneen kilpailun tulokset · Esimerkkiaineisto</figcaption>
-        </figure>
+        </details>
+        <details class="feature-detail" name="feature-kilpailut">
+          <summary><span class="feature-title">Henkilökohtainen otteluseuranta</span><span class="feature-toggle" aria-hidden="true"></span></summary>
+          <div class="feature-detail-body">
+            <div class="feature-copy">
+              <p>Seuraa valitsemasi judokan kilpailupäivää. Näet tulevat ja käydyt ottelut, vastustajat, tatamin ja judogin värin. Ottelujonosta näet, montako ottelua on vielä ennen seuraavaa ottelua, mikä helpottaa valmistautumista ja oikealla tatamilla olemista.</p>
+              <div class="feature-image-links" role="group" aria-label="Sovelluskuvat">
+                <a href="../assets/features/03-otteluseuranta-tulevat-testiaineisto.png" data-feature-image data-caption="Seuraavan ottelun vastustaja, tatami, judogin väri ja montako ottelua on vielä ennen omaa vuoroa. · Esimerkkiaineisto" data-alt="Seuraavan ottelun kortti: tatami 2, kaksi ottelua ennen omaa vuoroa ja valkoinen judogi." data-width="1080" data-height="2399">Seuraava ottelu</a>
+                <a href="../assets/features/04-otteluseuranta-kaydyt-testiaineisto.png" data-feature-image data-caption="Katso judokan käytyjen otteluiden pisteet ja lopputulokset. · Esimerkkiaineisto" data-alt="Otteluhistoria, jossa näkyvät otteluiden pisteet sekä voitto ja tappio." data-width="1080" data-height="2399">Käydyt ottelut</a>
+              </div>
+            </div>
+            <figure class="feature-figure has-alternatives">
+              <div class="feature-screen"><img src="../assets/features/03-otteluseuranta-tulevat-testiaineisto.png" width="1080" height="2399" alt="Seuraavan ottelun kortti: tatami 2, kaksi ottelua ennen omaa vuoroa ja valkoinen judogi." loading="lazy" decoding="async"></div>
+              <figcaption aria-live="polite">Seuraavan ottelun vastustaja, tatami, judogin väri ja montako ottelua on vielä ennen omaa vuoroa. · Esimerkkiaineisto</figcaption>
+            </figure>
+          </div>
+        </details>
+        <details class="feature-detail" name="feature-kilpailut">
+          <summary><span class="feature-title">Ottelukaaviot ja kilpailutulokset</span><span class="feature-toggle" aria-hidden="true"></span></summary>
+          <div class="feature-detail-body">
+            <div class="feature-copy">
+              <p>Tarkastele kilpailusarjojen ottelukaavioita, sarjojen etenemistä ja julkaistuja ottelutuloksia. Kilpailun päätyttyä voit palata tuloksiin, sijoituksiin ja mitalisteihin sekä tarkastella yksittäisten otteluiden julkaistuja pistetietoja.</p>
+            </div>
+            <figure class="feature-figure">
+              <div class="feature-screen"><img src="../assets/demo/kilpailut.png" width="1080" height="2280" alt="Päättyneen kilpailusarjan tuloslista ja sijoitukset." loading="lazy" decoding="async"></div>
+              <figcaption>Päättyneen kilpailusarjan sijoitukset ja tulokset. · Esimerkkiaineisto</figcaption>
+            </figure>
+          </div>
+        </details>
+        <details class="feature-detail" name="feature-kilpailut">
+          <summary><span class="feature-title">Tatami Live</span><span class="feature-toggle" aria-hidden="true"></span></summary>
+          <div class="feature-detail-body">
+            <div class="feature-copy">
+              <p>Seuraa kilpailun etenemistä tatameittain. Näet kunkin tatamin julkaistun ottelujonon ja tulokset ilman, että sinun tarvitsee avata jokaisen kilpailijan tietoja erikseen. Näkymä auttaa hahmottamaan, mitä eri tatameilla tapahtuu.</p>
+            </div>
+            <figure class="feature-figure">
+              <div class="feature-screen"><img src="../assets/features/07-tatami-live-testiaineisto.png" width="1080" height="2399" alt="Tatami 2:n ottelujono ja otteluparit." loading="lazy" decoding="async"></div>
+              <figcaption>Valitse tatami ja katso sen ottelujono. Kuvassa on esimerkkikilpailu.</figcaption>
+            </figure>
+          </div>
+        </details>
       </article>
-      <article class="feature-panel" id="feature-judokat" data-feature-panel>
-        <div class="feature-copy"><h3>Judokan ottelut ja tilastot</h3><p>Hae judoka nimellä. Katso tallennetut ottelut, sijoitukset ja tilastot tai vertaile kahden judokan kilpailutietoja.</p>
-          <div class="feature-image-links" role="group" aria-label="Sovelluskuvat">
-            <a href="../assets/demo/judokat.png" data-feature-image data-caption="Judokakeskus · Esimerkkiaineisto" data-alt="Judokakeskus, jossa näkyvät keksityn judokan kilpailu- ja ottelutilastot">Judokakeskus</a>
-            <a href="../assets/screen-fi-career.png" data-feature-image data-caption="Judokan aiemmat kilpailut, mitalit ja voittoprosentti · Esimerkkiaineisto" data-alt="Judokan aiemmat kilpailut, mitalit ja voittoprosentti">Kilpailijahistoria</a>
+      <article class="feature-panel" id="feature-judokat" data-feature-panel aria-label="Judokat">
+        <details class="feature-detail" name="feature-judokat" open>
+          <summary><span class="feature-title">Judokaprofiilit ja kilpailuhistoria</span><span class="feature-toggle" aria-hidden="true"></span></summary>
+          <div class="feature-detail-body">
+            <div class="feature-copy">
+              <p>Hae judokaa nimellä ja tutustu hänen aiempiin kilpailuihinsa, sarjoihinsa, otteluihinsa ja saavutuksiinsa. Yksittäisestä kilpailusta voi siirtyä tarkempiin tuloksiin. Voit tarkastella myös sellaisen judokan historiaa, jota et ole lisännyt suosikkeihin.</p>
+              <div class="feature-image-links" role="group" aria-label="Sovelluskuvat">
+                <a href="../assets/demo/judokat.png" data-feature-image data-caption="Judokan profiili ja saatavilla olevat kilpailutiedot. · Esimerkkiaineisto" data-alt="Judokan profiili ja kilpailutietojen valinnat." data-width="1080" data-height="2280">Judokakeskus</a>
+                <a href="../assets/screen-fi-career.png" data-feature-image data-caption="Judokan aiemmat kilpailut ja niissä saavutetut tulokset. · Esimerkkiaineisto" data-alt="Lista judokan aiemmista kilpailuista ja tuloksista." data-width="520" data-height="780">Kilpailuhistoria</a>
+              </div>
+            </div>
+            <figure class="feature-figure has-alternatives">
+              <div class="feature-screen"><img src="../assets/demo/judokat.png" width="1080" height="2280" alt="Judokan profiili ja kilpailutietojen valinnat." loading="lazy" decoding="async"></div>
+              <figcaption aria-live="polite">Judokan profiili ja saatavilla olevat kilpailutiedot. · Esimerkkiaineisto</figcaption>
+            </figure>
           </div>
-        </div>
-        <figure class="feature-figure">
-          <div class="feature-screen"><img src="../assets/demo/judokat.png" width="1080" height="2280" alt="Judokakeskus, jossa näkyvät keksityn judokan kilpailu- ja ottelutilastot" loading="lazy" decoding="async"></div>
-          <figcaption aria-live="polite">Judokakeskus · Esimerkkiaineisto</figcaption>
-        </figure>
+        </details>
+        <details class="feature-detail" name="feature-judokat">
+          <summary><span class="feature-title">Henkilökohtaiset tilastot</span><span class="feature-toggle" aria-hidden="true"></span></summary>
+          <div class="feature-detail-body">
+            <div class="feature-copy">
+              <p>Tarkastele judokan kilpailu- ja ottelumääriä, voittoja, tappioita, voittoprosenttia ja mitaleita eri ajanjaksoilta. Tilastot muodostuvat saatavilla olevista kilpailutiedoista ja auttavat seuraamaan kilpailu-uran kehitystä yksittäisiä tuloksia laajemmin.</p>
+              <div class="feature-image-links" role="group" aria-label="Sovelluskuvat">
+                <a href="../assets/features/11-mitalit-ja-tulokset-testiaineisto.png" data-feature-image data-caption="Katso judokan voitot, tappiot ja mitalit valitulta ajanjaksolta. · Esimerkkiaineisto" data-alt="Judokakeskuksen 24 kuukauden otos: kilpailut, mitalit ja ottelutilastot." data-width="1080" data-height="2399">Mitalit ja tulokset</a>
+                <a href="../assets/screen-fi-career.png" data-feature-image data-caption="Kilpailu- ja ottelumäärät, voitot, tappiot ja voittoprosentti. · Esimerkkiaineisto" data-alt="Judokan kilpailu- ja ottelumäärien sekä voittoprosentin kooste." data-width="520" data-height="780">Tilastokooste</a>
+              </div>
+            </div>
+            <figure class="feature-figure has-alternatives">
+              <div class="feature-screen"><img src="../assets/features/11-mitalit-ja-tulokset-testiaineisto.png" width="1080" height="2399" alt="Judokakeskuksen 24 kuukauden otos: kilpailut, mitalit ja ottelutilastot." loading="lazy" decoding="async"></div>
+              <figcaption aria-live="polite">Katso judokan voitot, tappiot ja mitalit valitulta ajanjaksolta. · Esimerkkiaineisto</figcaption>
+            </figure>
+          </div>
+        </details>
+        <details class="feature-detail" name="feature-judokat">
+          <summary><span class="feature-title">Vastustajahistoria ja judokoiden vertailu</span><span class="feature-toggle" aria-hidden="true"></span></summary>
+          <div class="feature-detail-body">
+            <div class="feature-copy">
+              <p>Tutustu judokan aiempiin vastustajiin ja tarkastele heidän välisiään otteluita. Voit myös valita kaksi judokaa ja vertailla heidän kilpailuhistoriaansa, tilastojaan ja mahdollisia keskinäisiä kohtaamisiaan. Vertailu ei edellytä käynnissä olevaa kilpailua.</p>
+              <div class="feature-image-links" role="group" aria-label="Sovelluskuvat">
+                <a href="../assets/features/12-keskinaiset-ottelut-testiaineisto.png" data-feature-image data-caption="Kahden judokan aiemmat keskinäiset ottelut ja tulokset. · Esimerkkiaineisto" data-alt="Kolme keskinäistä ottelua ja niiden tulokset." data-width="1080" data-height="2399">Keskinäiset ottelut</a>
+                <a href="../assets/features/13-judokoiden-vertailu-testiaineisto.png" data-feature-image data-caption="Kahden judokan kilpailuhistorian ja tilastojen vertailu. · Esimerkkiaineisto" data-alt="Kahden judokan kilpailu- ja ottelutilastot vertailunäkymässä." data-width="1080" data-height="2399">Judokoiden vertailu</a>
+              </div>
+            </div>
+            <figure class="feature-figure has-alternatives">
+              <div class="feature-screen"><img src="../assets/features/12-keskinaiset-ottelut-testiaineisto.png" width="1080" height="2399" alt="Kolme keskinäistä ottelua ja niiden tulokset." loading="lazy" decoding="async"></div>
+              <figcaption aria-live="polite">Kahden judokan aiemmat keskinäiset ottelut ja tulokset. · Esimerkkiaineisto</figcaption>
+            </figure>
+          </div>
+        </details>
       </article>
-      <article class="feature-panel" id="feature-seurat" data-feature-panel>
-        <div class="feature-copy"><h3>Seuran kilpailuhistoria</h3><p>Valitse oma seura ja selaa sen tallennettuja tuloksia ja tilastoja. Kisapäivänä valmentajanäkymä näyttää seuran otteluvuorot tatameittain.</p>
-          <div class="feature-image-links" role="group" aria-label="Sovelluskuvat">
-            <a href="../assets/demo/seurat.png" data-feature-image data-caption="Seurakeskus · Esimerkkiaineisto" data-alt="Seurakeskus, jossa näkyvät oma esimerkkiseura ja suosikkiseurat">Seurakeskus</a>
-            <a href="../assets/screen-fi-coach.png" data-feature-image data-caption="Seuran ottelujono, tatami ja montako ottelua on vielä edellä · Esimerkkiaineisto" data-alt="Seuran ottelujono, tatami ja montako ottelua on vielä edellä">Valmentajanäkymä</a>
+      <article class="feature-panel" id="feature-seurat" data-feature-panel aria-label="Seurat">
+        <details class="feature-detail" name="feature-seurat" open>
+          <summary><span class="feature-title">Valmentajanäkymä</span><span class="feature-toggle" aria-hidden="true"></span></summary>
+          <div class="feature-detail-body">
+            <div class="feature-copy">
+              <p>Seuraa valitsemasi seuran kilpailijoiden otteluvuoroja ja tuloksia yhdestä näkymästä. Näet, ketkä ovat seuraavaksi ottelemassa ja millä tatamilla. Tämä helpottaa valmentajan työtä erityisesti silloin, kun useampi seuran judoka kilpailee samanaikaisesti.</p>
+            </div>
+            <figure class="feature-figure">
+              <div class="feature-screen"><img src="../assets/screen-fi-coach.png" width="520" height="780" alt="Valmentajan näkymä seuran judokoiden otteluvuoroihin." loading="lazy" decoding="async"></div>
+              <figcaption>Seuran kilpailijoiden otteluvuorot ja tatami esimerkkikilpailussa. · Esimerkkiaineisto</figcaption>
+            </figure>
           </div>
-        </div>
-        <figure class="feature-figure">
-          <div class="feature-screen"><img src="../assets/demo/seurat.png" width="1080" height="2280" alt="Seurakeskus, jossa näkyvät oma esimerkkiseura ja suosikkiseurat" loading="lazy" decoding="async"></div>
-          <figcaption aria-live="polite">Seurakeskus · Esimerkkiaineisto</figcaption>
-        </figure>
+        </details>
+        <details class="feature-detail" name="feature-seurat">
+          <summary><span class="feature-title">Seurakeskus</span><span class="feature-toggle" aria-hidden="true"></span></summary>
+          <div class="feature-detail-body">
+            <div class="feature-copy">
+              <p>Tutustu oman seurasi tai muiden seurojen kilpailutoimintaan myös kilpailupäivien ulkopuolella. Seurakeskuksessa voit tarkastella kilpailijoita, kilpailuhistoriaa, otteluita, mitalimääriä ja muita tilastoja haetun kilpailuaineiston perusteella. Näin voit muodostaa kokonaiskuvan seuran kilpailutoiminnasta eri ajanjaksoilla.</p>
+            </div>
+            <figure class="feature-figure">
+              <div class="feature-screen"><img src="../assets/demo/seurat.png" width="1080" height="2280" alt="Seurakeskuksen yleisnäkymä." loading="lazy" decoding="async"></div>
+              <figcaption>Seurakeskuksessa voit tutustua oman tai muun seuran kilpailutoimintaan. · Esimerkkiaineisto</figcaption>
+            </figure>
+          </div>
+        </details>
+      </article>
+      <article class="feature-panel" id="feature-tyokalut" data-feature-panel aria-label="Työkalut">
+        <details class="feature-detail" name="feature-tyokalut" open>
+          <summary><span class="feature-title">Suosikit ja oma seura</span><span class="feature-toggle" aria-hidden="true"></span></summary>
+          <div class="feature-detail-body">
+            <div class="feature-copy">
+              <p>Lisää seurattavat judokat suosikkeihin ja valitse oma seurasi. Näin löydät itsellesi tärkeät kilpailijat ja seuran tiedot nopeasti ilman uutta nimihakua joka kerta.</p>
+            </div>
+            <figure class="feature-figure">
+              <div class="feature-screen"><img src="../assets/features/17-suosikit.png" width="1080" height="2400" alt="Suosikkilista, jossa yhdellä judokalla on tähti." loading="lazy" decoding="async"></div>
+              <figcaption>Suosikkeihin tallennetut judokat löytyvät nopeasti. · Esimerkkiaineisto</figcaption>
+            </figure>
+          </div>
+        </details>
+        <details class="feature-detail" name="feature-tyokalut">
+          <summary><span class="feature-title">Otteluilmoitukset</span><span class="feature-toggle" aria-hidden="true"></span></summary>
+          <div class="feature-detail-body">
+            <div class="feature-copy">
+              <p>Aseta ilmoitukset seurattavan judokan otteluvuoron lähestyessä. Voit valita, missä vaiheessa ottelujonoa haluat ilmoituksen. Ilmoitukset perustuvat sovelluksen saatavilla olevaan ottelujonotietoon ja käytössä oleviin seuranta-asetuksiin.</p>
+            </div>
+            <figure class="feature-figure">
+              <div class="feature-screen"><img src="../assets/features/18-otteluilmoitus-ai-havainnekuva.png" width="941" height="1672" alt="AI-havainnekuva Android-ilmoituksesta: kaksi ottelua ennen omaa vuoroa tatamilla 2." loading="lazy" decoding="async"></div>
+              <figcaption><strong class="figure-ai-label">AI-havainnekuva</strong>: otteluilmoitus kertoo, että judokan vuoro lähestyy.</figcaption>
+            </figure>
+          </div>
+        </details>
+        <details class="feature-detail" name="feature-tyokalut">
+          <summary><span class="feature-title">Aloitusnäytön widget</span><span class="feature-toggle" aria-hidden="true"></span></summary>
+          <div class="feature-detail-body">
+            <div class="feature-copy">
+              <p>Lisää Judo Pulsen widget puhelimen aloitusnäytölle. Näet seurattavan judokan viimeksi päivittyneen ottelutilanteen ilman, että sinun tarvitsee avata koko sovellusta.</p>
+            </div>
+            <figure class="feature-figure">
+              <div class="feature-screen"><img src="../assets/features/19-widget-ai-havainnekuva.png" width="941" height="1672" alt="AI-havainnekuva Androidin aloitusnäytön widgetistä: tatami, otteluvuoro ja Avaa seuranta -toiminto." loading="lazy" decoding="async"></div>
+              <figcaption><strong class="figure-ai-label">AI-havainnekuva</strong>: widget näyttää ottelutilanteen Androidin aloitusnäytöllä.</figcaption>
+            </figure>
+          </div>
+        </details>
+        <details class="feature-detail" name="feature-tyokalut">
+          <summary><span class="feature-title">Kilpailujen videolähetykset</span><span class="feature-toggle" aria-hidden="true"></span></summary>
+          <div class="feature-detail-body">
+            <div class="feature-copy">
+              <p>Siirry kilpailujen saatavilla oleviin videolähetyksiin sovelluksesta. Kun kilpailuun liittyviä lähetyksiä tai tatamikohtaisia videolinkkejä on löydettävissä, voit avata ne suoraan niiden julkaisupalvelussa.</p>
+            </div>
+            <figure class="feature-figure">
+              <div class="feature-screen"><img src="../assets/features/20-videolahetykset.png" width="1080" height="2400" alt="Kolmen tatamin videolinkit. Lähetyksen tilaa ei ole vahvistettu." loading="lazy" decoding="async"></div>
+              <figcaption>Avaa kilpailun saatavilla olevat tatamikohtaiset videolinkit. Näkymä ei vahvista, että lähetys on käynnissä.</figcaption>
+            </figure>
+          </div>
+        </details>
+        <details class="feature-detail" name="feature-tyokalut">
+          <summary><span class="feature-title">Kilpailutietojen paikallinen tallennus</span><span class="feature-toggle" aria-hidden="true"></span></summary>
+          <div class="feature-detail-body text-only">
+            <div class="feature-copy">
+              <p>Aiemmin haettuja kilpailutietoja tallennetaan laitteelle, joten niitä voidaan hyödyntää myöhemmin ilman samoja verkkohakuja. Tallennettuja kilpailutietoja ja niihin perustuvia tilastoja voi tarkastella myös ilman verkkoyhteyttä.</p>
+            </div>
+          </div>
+        </details>
+        <details class="feature-detail" name="feature-tyokalut">
+          <summary><span class="feature-title">Viisi käyttökieltä</span><span class="feature-toggle" aria-hidden="true"></span></summary>
+          <div class="feature-detail-body">
+            <div class="feature-copy">
+              <p>Judo Pulsen käyttöliittymä on saatavilla suomeksi, englanniksi, ruotsiksi, viroksi ja venäjäksi. Käyttökielen voi vaihtaa sovelluksen asetuksista.</p>
+            </div>
+            <figure class="feature-figure">
+              <div class="feature-screen"><img src="../assets/features/21-kielivalikko.png" width="1080" height="2400" alt="Avatussa kielivalikossa on viisi kieltä." loading="lazy" decoding="async"></div>
+              <figcaption>Judo Pulsen käyttökielen voi vaihtaa sovelluksen asetuksista.</figcaption>
+            </figure>
+          </div>
+        </details>
+        <details class="feature-detail" name="feature-tyokalut">
+          <summary><span class="feature-title">Tietosuoja ja käyttö ilman käyttäjätiliä</span><span class="feature-toggle" aria-hidden="true"></span></summary>
+          <div class="feature-detail-body text-only">
+            <div class="feature-copy">
+              <p>Judo Pulsen käyttö ei edellytä erillistä käyttäjätiliä. Sovelluksen paikalliseen tietokantaan tallennettavat kilpailutiedot suojataan salauksella, ja käyttäjä voi poistaa paikalliset tietonsa sovelluksen asetuksista. Lisätietoja löydät tietosuojaselosteesta.</p>
+              <a href="privacy/">Tietosuojaseloste</a>
+            </div>
+          </div>
+        </details>
       </article>
       </div>
     </section>

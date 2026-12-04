@@ -8,8 +8,8 @@
   <meta name="referrer" content="no-referrer">
   <title>Judo Pulse · Melkoisohauki Labs</title>
   <link rel="icon" href="../../assets/judo-pulse.png">
-  <link rel="stylesheet" href="../../assets/pulse-preview.css?v=feature-photos">
-  <script src="../../assets/pulse-preview.js?v=feature-photos" defer></script>
+  <link rel="stylesheet" href="../../assets/pulse-preview.css?v=feature-guide">
+  <script src="../../assets/pulse-preview.js?v=feature-guide" defer></script>
   <script src="../../assets/status-control.js" defer></script>
 </head>
 <body>
@@ -40,43 +40,221 @@
         <a id="tab-kilpailut" href="#feature-kilpailut" data-feature-tab>Competitions</a>
         <a id="tab-judokat" href="#feature-judokat" data-feature-tab>Judoka</a>
         <a id="tab-seurat" href="#feature-seurat" data-feature-tab>Clubs</a>
+        <a id="tab-tyokalut" href="#feature-tyokalut" data-feature-tab>Tools</a>
       </div>
       <div class="feature-stack">
-      <article class="feature-panel" id="feature-kilpailut" data-feature-panel>
-        <div class="feature-copy"><h3>Results and placings</h3><p>Follow bout queues and check the mat and judogi colour on competition day. Once an event ends, browse category placings and published results.</p>
-          <div class="feature-image-links" role="group" aria-label="App screenshots">
-            <a href="../../assets/demo/kilpailut.png" data-feature-image data-caption="Results from a finished competition · Finnish app with sample data" data-alt="A finished sample competition with category placings">Results</a>
-            <a href="../../assets/demo/otteluhistoria-en.png" data-feature-image data-caption="A judoka’s bouts and results from a finished sample competition · Sample data" data-alt="A judoka’s bouts and results from a finished sample competition">Bout history</a>
+      <article class="feature-panel" id="feature-kilpailut" data-feature-panel aria-label="Competitions">
+        <details class="feature-detail" name="feature-kilpailut" open>
+          <summary><span class="feature-title">Competitions and entries</span><span class="feature-toggle" aria-hidden="true"></span></summary>
+          <div class="feature-detail-body">
+            <div class="feature-copy">
+              <p>Browse upcoming, ongoing and finished judo competitions. Before an event starts, check its details, categories and published entry lists. You can browse entries by club or competition category.</p>
+              <div class="feature-image-links" role="group" aria-label="App screenshots">
+                <a href="../../assets/features/01-kilpailulista-tulevat.png" data-feature-image data-caption="Browse upcoming judo competitions by date and location. · Finnish app" data-alt="List of upcoming judo competitions with dates and locations." data-width="1080" data-height="2400">Competition list</a>
+                <a href="../../assets/features/02-ilmoittautuneet-testiaineisto.png" data-feature-image data-caption="See judoka entered in a competition and their categories before the event starts. · Sample data · Finnish app" data-alt="Competition entries with judoka grouped by category." data-width="1080" data-height="2399">Entry list</a>
+              </div>
+            </div>
+            <figure class="feature-figure has-alternatives">
+              <div class="feature-screen"><img src="../../assets/features/01-kilpailulista-tulevat.png" width="1080" height="2400" alt="List of upcoming judo competitions with dates and locations." loading="lazy" decoding="async"></div>
+              <figcaption aria-live="polite">Browse upcoming judo competitions by date and location. · Finnish app</figcaption>
+            </figure>
           </div>
-        </div>
-        <figure class="feature-figure">
-          <div class="feature-screen"><img src="../../assets/demo/kilpailut.png" width="1080" height="2280" alt="A finished sample competition with category placings" loading="lazy" decoding="async"></div>
-          <figcaption aria-live="polite">Results from a finished competition · Finnish app with sample data</figcaption>
-        </figure>
+        </details>
+        <details class="feature-detail" name="feature-kilpailut">
+          <summary><span class="feature-title">Personal bout tracking</span><span class="feature-toggle" aria-hidden="true"></span></summary>
+          <div class="feature-detail-body">
+            <div class="feature-copy">
+              <p>Follow a selected judoka on competition day. See upcoming and completed bouts, opponents, mats and judogi colours. The queue shows how many bouts come before the judoka’s next turn, so you can get ready and find the right mat.</p>
+              <div class="feature-image-links" role="group" aria-label="App screenshots">
+                <a href="../../assets/features/03-otteluseuranta-tulevat-testiaineisto.png" data-feature-image data-caption="See the next opponent, mat, judogi colour and how many bouts remain before your turn. · Sample data · Finnish app" data-alt="Next bout card showing mat 2, two bouts before the judoka’s turn and a white judogi." data-width="1080" data-height="2399">Next bout</a>
+                <a href="../../assets/features/04-otteluseuranta-kaydyt-testiaineisto.png" data-feature-image data-caption="Review the scores and results of the judoka’s completed bouts. · Sample data · Finnish app" data-alt="Bout history showing scores, a win and a loss." data-width="1080" data-height="2399">Completed bouts</a>
+              </div>
+            </div>
+            <figure class="feature-figure has-alternatives">
+              <div class="feature-screen"><img src="../../assets/features/03-otteluseuranta-tulevat-testiaineisto.png" width="1080" height="2399" alt="Next bout card showing mat 2, two bouts before the judoka’s turn and a white judogi." loading="lazy" decoding="async"></div>
+              <figcaption aria-live="polite">See the next opponent, mat, judogi colour and how many bouts remain before your turn. · Sample data · Finnish app</figcaption>
+            </figure>
+          </div>
+        </details>
+        <details class="feature-detail" name="feature-kilpailut">
+          <summary><span class="feature-title">Draws and competition results</span><span class="feature-toggle" aria-hidden="true"></span></summary>
+          <div class="feature-detail-body">
+            <div class="feature-copy">
+              <p>Browse category draws, progress and published bout results. After an event ends, revisit the placings and medals or check published scores for individual bouts.</p>
+            </div>
+            <figure class="feature-figure">
+              <div class="feature-screen"><img src="../../assets/demo/kilpailut.png" width="1080" height="2280" alt="Results list and placings for a finished competition category." loading="lazy" decoding="async"></div>
+              <figcaption>Placings and results from a finished competition category. · Sample data · Finnish app</figcaption>
+            </figure>
+          </div>
+        </details>
+        <details class="feature-detail" name="feature-kilpailut">
+          <summary><span class="feature-title">Tatami Live</span><span class="feature-toggle" aria-hidden="true"></span></summary>
+          <div class="feature-detail-body">
+            <div class="feature-copy">
+              <p>Follow a competition mat by mat. See each mat’s published bout queue and results without opening individual judoka records.</p>
+            </div>
+            <figure class="feature-figure">
+              <div class="feature-screen"><img src="../../assets/features/07-tatami-live-testiaineisto.png" width="1080" height="2399" alt="The bout order and pairings for mat 2." loading="lazy" decoding="async"></div>
+              <figcaption>Choose a mat and view its queue in a sample competition. · Finnish app</figcaption>
+            </figure>
+          </div>
+        </details>
       </article>
-      <article class="feature-panel" id="feature-judokat" data-feature-panel>
-        <div class="feature-copy"><h3>Bouts and statistics</h3><p>Search for a judoka by name. Look up saved bouts, placings and statistics, or compare two judoka’s competition records.</p>
-          <div class="feature-image-links" role="group" aria-label="App screenshots">
-            <a href="../../assets/demo/judokat.png" data-feature-image data-caption="Judoka centre · Finnish app with sample data" data-alt="Judoka centre showing a fictional judoka’s competition and bout statistics">Judoka centre</a>
-            <a href="../../assets/screen-en-career.png" data-feature-image data-caption="A judoka’s past competitions, medals and win rate · Sample data" data-alt="A judoka’s past competitions, medals and win rate">Competition history</a>
+      <article class="feature-panel" id="feature-judokat" data-feature-panel aria-label="Judoka">
+        <details class="feature-detail" name="feature-judokat" open>
+          <summary><span class="feature-title">Judoka profiles and competition history</span><span class="feature-toggle" aria-hidden="true"></span></summary>
+          <div class="feature-detail-body">
+            <div class="feature-copy">
+              <p>Search for a judoka by name and browse past competitions, categories, bouts and achievements. Open an individual competition for more detailed results. You can look up any judoka, even if they are outside your favourites.</p>
+              <div class="feature-image-links" role="group" aria-label="App screenshots">
+                <a href="../../assets/demo/judokat.png" data-feature-image data-caption="Open a judoka’s profile and browse available competition data. · Sample data · Finnish app" data-alt="Judoka profile and competition data options." data-width="1080" data-height="2280">Judoka centre</a>
+                <a href="../../assets/screen-en-career.png" data-feature-image data-caption="Review a judoka’s past competitions and results. · Sample data" data-alt="A judoka’s past competitions and results." data-width="520" data-height="780">Competition history</a>
+              </div>
+            </div>
+            <figure class="feature-figure has-alternatives">
+              <div class="feature-screen"><img src="../../assets/demo/judokat.png" width="1080" height="2280" alt="Judoka profile and competition data options." loading="lazy" decoding="async"></div>
+              <figcaption aria-live="polite">Open a judoka’s profile and browse available competition data. · Sample data · Finnish app</figcaption>
+            </figure>
           </div>
-        </div>
-        <figure class="feature-figure">
-          <div class="feature-screen"><img src="../../assets/demo/judokat.png" width="1080" height="2280" alt="Judoka centre showing a fictional judoka’s competition and bout statistics" loading="lazy" decoding="async"></div>
-          <figcaption aria-live="polite">Judoka centre · Finnish app with sample data</figcaption>
-        </figure>
+        </details>
+        <details class="feature-detail" name="feature-judokat">
+          <summary><span class="feature-title">Individual statistics</span><span class="feature-toggle" aria-hidden="true"></span></summary>
+          <div class="feature-detail-body">
+            <div class="feature-copy">
+              <p>Review a judoka’s competition and bout counts, wins, losses, win rate and medals across different periods. The statistics use available competition data to show how the judoka’s results change over time.</p>
+              <div class="feature-image-links" role="group" aria-label="App screenshots">
+                <a href="../../assets/features/11-mitalit-ja-tulokset-testiaineisto.png" data-feature-image data-caption="See wins, losses and medals for a selected period. · Sample data · Finnish app" data-alt="Judoka centre showing competitions, medals and bout statistics over 24 months." data-width="1080" data-height="2399">Medals and results</a>
+                <a href="../../assets/screen-en-career.png" data-feature-image data-caption="See competition and bout counts, wins, losses and win rate. · Sample data" data-alt="A judoka’s competition and bout counts and win rate." data-width="520" data-height="780">Statistics summary</a>
+              </div>
+            </div>
+            <figure class="feature-figure has-alternatives">
+              <div class="feature-screen"><img src="../../assets/features/11-mitalit-ja-tulokset-testiaineisto.png" width="1080" height="2399" alt="Judoka centre showing competitions, medals and bout statistics over 24 months." loading="lazy" decoding="async"></div>
+              <figcaption aria-live="polite">See wins, losses and medals for a selected period. · Sample data · Finnish app</figcaption>
+            </figure>
+          </div>
+        </details>
+        <details class="feature-detail" name="feature-judokat">
+          <summary><span class="feature-title">Opponent history and judoka comparison</span><span class="feature-toggle" aria-hidden="true"></span></summary>
+          <div class="feature-detail-body">
+            <div class="feature-copy">
+              <p>Look up a judoka’s past opponents and see their previous bouts. You can also compare two judoka’s competition histories, statistics and head-to-head results. Comparison is available outside competition day.</p>
+              <div class="feature-image-links" role="group" aria-label="App screenshots">
+                <a href="../../assets/features/12-keskinaiset-ottelut-testiaineisto.png" data-feature-image data-caption="See past bouts between two judoka and their results. · Sample data · Finnish app" data-alt="Three previous bouts between two judoka, with results." data-width="1080" data-height="2399">Head-to-head bouts</a>
+                <a href="../../assets/features/13-judokoiden-vertailu-testiaineisto.png" data-feature-image data-caption="Compare competition histories and statistics for two judoka. · Sample data · Finnish app" data-alt="Side-by-side competition and bout statistics for two judoka." data-width="1080" data-height="2399">Compare judoka</a>
+              </div>
+            </div>
+            <figure class="feature-figure has-alternatives">
+              <div class="feature-screen"><img src="../../assets/features/12-keskinaiset-ottelut-testiaineisto.png" width="1080" height="2399" alt="Three previous bouts between two judoka, with results." loading="lazy" decoding="async"></div>
+              <figcaption aria-live="polite">See past bouts between two judoka and their results. · Sample data · Finnish app</figcaption>
+            </figure>
+          </div>
+        </details>
       </article>
-      <article class="feature-panel" id="feature-seurat" data-feature-panel>
-        <div class="feature-copy"><h3>Club competition history</h3><p>Choose your club and browse its saved results and statistics. On competition day, the coach view lists club bouts by mat.</p>
-          <div class="feature-image-links" role="group" aria-label="App screenshots">
-            <a href="../../assets/demo/seurat.png" data-feature-image data-caption="Club centre · Finnish app with sample data" data-alt="Club centre with a fictional home club and favourite clubs">Club centre</a>
-            <a href="../../assets/screen-en-coach.png" data-feature-image data-caption="A club’s bout queue, showing the mat and number of bouts ahead · Sample data" data-alt="A club’s bout queue, showing the mat and number of bouts ahead">Coach view</a>
+      <article class="feature-panel" id="feature-seurat" data-feature-panel aria-label="Clubs">
+        <details class="feature-detail" name="feature-seurat" open>
+          <summary><span class="feature-title">Coach view</span><span class="feature-toggle" aria-hidden="true"></span></summary>
+          <div class="feature-detail-body">
+            <div class="feature-copy">
+              <p>Follow bout orders and results for judoka from your chosen club in one place. See who is next and on which mat. This helps coaches keep track when several club members compete at the same time.</p>
+            </div>
+            <figure class="feature-figure">
+              <div class="feature-screen"><img src="../../assets/screen-en-coach.png" width="520" height="780" alt="Coach view showing a club’s judoka and their bout order." loading="lazy" decoding="async"></div>
+              <figcaption>See the bout order and mats for a club’s judoka in a sample competition. · Sample data</figcaption>
+            </figure>
           </div>
-        </div>
-        <figure class="feature-figure">
-          <div class="feature-screen"><img src="../../assets/demo/seurat.png" width="1080" height="2280" alt="Club centre with a fictional home club and favourite clubs" loading="lazy" decoding="async"></div>
-          <figcaption aria-live="polite">Club centre · Finnish app with sample data</figcaption>
-        </figure>
+        </details>
+        <details class="feature-detail" name="feature-seurat">
+          <summary><span class="feature-title">Club centre</span><span class="feature-toggle" aria-hidden="true"></span></summary>
+          <div class="feature-detail-body">
+            <div class="feature-copy">
+              <p>Explore your own or another club’s results outside competition day. Browse judoka, competition history, bouts, medal counts and other statistics for different periods using retrieved competition data.</p>
+            </div>
+            <figure class="feature-figure">
+              <div class="feature-screen"><img src="../../assets/demo/seurat.png" width="1080" height="2280" alt="Club centre overview." loading="lazy" decoding="async"></div>
+              <figcaption>Explore your own or another club’s competition activity. · Sample data · Finnish app</figcaption>
+            </figure>
+          </div>
+        </details>
+      </article>
+      <article class="feature-panel" id="feature-tyokalut" data-feature-panel aria-label="Tools">
+        <details class="feature-detail" name="feature-tyokalut" open>
+          <summary><span class="feature-title">Favourites and home club</span><span class="feature-toggle" aria-hidden="true"></span></summary>
+          <div class="feature-detail-body">
+            <div class="feature-copy">
+              <p>Save the judoka you follow as favourites and choose your home club. This gives you quick access to their information without searching by name each time.</p>
+            </div>
+            <figure class="feature-figure">
+              <div class="feature-screen"><img src="../../assets/features/17-suosikit.png" width="1080" height="2400" alt="Favourites list with one starred judoka." loading="lazy" decoding="async"></div>
+              <figcaption>Jump straight to the judoka you have saved as favourites. · Sample data · Finnish app</figcaption>
+            </figure>
+          </div>
+        </details>
+        <details class="feature-detail" name="feature-tyokalut">
+          <summary><span class="feature-title">Bout notifications</span><span class="feature-toggle" aria-hidden="true"></span></summary>
+          <div class="feature-detail-body">
+            <div class="feature-copy">
+              <p>Set up notifications for when a judoka’s turn is approaching. Choose when in the queue you want a notification. Alerts depend on the bout queue data available to the app and your tracking settings.</p>
+            </div>
+            <figure class="feature-figure">
+              <div class="feature-screen"><img src="../../assets/features/18-otteluilmoitus-ai-havainnekuva.png" width="941" height="1672" alt="AI illustration of an Android notification showing two bouts before the turn on mat 2." loading="lazy" decoding="async"></div>
+              <figcaption><strong class="figure-ai-label">AI illustration</strong> of a notification that a judoka’s turn is approaching. · Finnish example</figcaption>
+            </figure>
+          </div>
+        </details>
+        <details class="feature-detail" name="feature-tyokalut">
+          <summary><span class="feature-title">Home screen widget</span><span class="feature-toggle" aria-hidden="true"></span></summary>
+          <div class="feature-detail-body">
+            <div class="feature-copy">
+              <p>Add the Judo Pulse widget to your phone’s home screen to see the last updated bout information for the judoka you follow.</p>
+            </div>
+            <figure class="feature-figure">
+              <div class="feature-screen"><img src="../../assets/features/19-widget-ai-havainnekuva.png" width="941" height="1672" alt="AI illustration of an Android home screen widget showing the mat, bout order and a tracking shortcut." loading="lazy" decoding="async"></div>
+              <figcaption><strong class="figure-ai-label">AI illustration</strong> of a widget showing bout information on the Android home screen. · Finnish example</figcaption>
+            </figure>
+          </div>
+        </details>
+        <details class="feature-detail" name="feature-tyokalut">
+          <summary><span class="feature-title">Competition video streams</span><span class="feature-toggle" aria-hidden="true"></span></summary>
+          <div class="feature-detail-body">
+            <div class="feature-copy">
+              <p>Open available competition streams from the app. When event or mat-specific video links are available, open them directly in the service publishing the stream.</p>
+            </div>
+            <figure class="feature-figure">
+              <div class="feature-screen"><img src="../../assets/features/20-videolahetykset.png" width="1080" height="2400" alt="Video links for three mats. Live status is unverified." loading="lazy" decoding="async"></div>
+              <figcaption>Open available mat-specific video links. Stream status is unverified. · Finnish app</figcaption>
+            </figure>
+          </div>
+        </details>
+        <details class="feature-detail" name="feature-tyokalut">
+          <summary><span class="feature-title">On-device competition data</span><span class="feature-toggle" aria-hidden="true"></span></summary>
+          <div class="feature-detail-body text-only">
+            <div class="feature-copy">
+              <p>The app stores retrieved competition data on your device so it can reuse it without repeating the same requests. You can browse stored results and the statistics based on them offline.</p>
+            </div>
+          </div>
+        </details>
+        <details class="feature-detail" name="feature-tyokalut">
+          <summary><span class="feature-title">Five app languages</span><span class="feature-toggle" aria-hidden="true"></span></summary>
+          <div class="feature-detail-body">
+            <div class="feature-copy">
+              <p>Judo Pulse is available in Finnish, English, Swedish, Estonian and Russian. Change the app language in Settings.</p>
+            </div>
+            <figure class="feature-figure">
+              <div class="feature-screen"><img src="../../assets/features/21-kielivalikko.png" width="1080" height="2400" alt="Open language menu with five options." loading="lazy" decoding="async"></div>
+              <figcaption>Change the Judo Pulse interface language in Settings. · Finnish app</figcaption>
+            </figure>
+          </div>
+        </details>
+        <details class="feature-detail" name="feature-tyokalut">
+          <summary><span class="feature-title">Privacy and account-free use</span><span class="feature-toggle" aria-hidden="true"></span></summary>
+          <div class="feature-detail-body text-only">
+            <div class="feature-copy">
+              <p>You can use Judo Pulse without creating an account. Competition data in the app’s local database is encrypted, and you can delete local data in Settings.</p>
+              <a href="privacy/">Privacy policy</a>
+            </div>
+          </div>
+        </details>
       </article>
       </div>
     </section>

@@ -16,7 +16,6 @@ function selectFeature(selected, animate = true) {
 }
 
 if (featureTabs.length && panels.every(Boolean)) {
-  tabsContainer.closest('.features').classList.add('is-interactive');
   tabsContainer.setAttribute('role', 'tablist');
   const initial = featureTabs.findIndex(tab => tab.hash === location.hash);
   featureTabs.forEach((tab, i) => {
@@ -47,8 +46,9 @@ if (featureTabs.length && panels.every(Boolean)) {
   selectFeature(Math.max(0, initial), false);
 }
 
-for (const panel of panels) {
+for (const panel of document.querySelectorAll('.feature-detail')) {
   const links = Array.from(panel.querySelectorAll('[data-feature-image]'));
+  if (!links.length) continue;
   const image = panel.querySelector('.feature-screen img');
   const caption = panel.querySelector('figcaption');
   links[0].setAttribute('aria-current', 'true');
@@ -60,6 +60,8 @@ for (const panel of panels) {
       for (const choice of links) choice.removeAttribute('aria-current');
       link.setAttribute('aria-current', 'true');
       image.alt = link.dataset.alt;
+      image.width = Number(link.dataset.width);
+      image.height = Number(link.dataset.height);
       image.src = link.href;
       caption.textContent = link.dataset.caption;
     });
