@@ -49,8 +49,9 @@
       }
       await loadPage(base+'versions/0.84/');
       verify(frame.contentDocument.querySelector('h1').textContent.includes('0.84'),'detail');
-      await loadPage(base+'versions/#release-0.72');
+      await loadPage(base+'versions/#release-0.7.2');
       verify(frame.contentDocument.querySelectorAll('.release-entry').length===26,'history');
+      verify(frame.contentDocument.getElementById('release-0.7.2')?.closest('details').open,'historical deep link');
       verify(!frame.contentDocument.querySelector('.release-permalink'),'no self links');
     }
     output.textContent='PASS '+checks;
