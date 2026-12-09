@@ -34,5 +34,28 @@ def main():
         time.sleep(.5)
         image = op("/goog/cdp/execute", {"cmd":"Page.captureScreenshot","params":{"format":"jpeg","quality":45,"clip":{"x":0,"y":0,"width":width,"height":height,"scale":.40}}})["data"]
         print("PULSE_PREVIEW_"+key+" "+image, flush=True)
+    # Verify the generated site through its public Pages URL in the same Chrome session.
+    public = "https://isohauki.github.io"
+    revision = "?rev=9ca029f80544"
+    for path in ["/judopulse/", "/en/judopulse/"]:
+        op("/url", {"url": public + path + revision})
+        assert script("return document.querySelectorAll('a[data-zoom]').length") == 12, path
+        assert script("return document.querySelector('.desk')?.hidden") is False, path
+        assert script("return document.querySelector('.kicker a').pathname") == path + "versions/0.84/", path
+        op("/url", {"url": public + path + "versions/0.84/" + revision})
+        assert "0.84" in script("return document.querySelector('h1').textContent"), path
+    op("/goog/cdp/execute", {"cmd":"Emulation.setEmulatedMedia","params":{"features":[{"name":"prefers-reduced-motion","value":"no-preference"}]}})
+    op("/url", {"url":public + "/judopulse/" + revision})
+    assert script("return !window.matchMedia('(prefers-reduced-motion: reduce)').matches")
+    assert script("return getComputedStyle(document.querySelector('.hero-media img')).animationName") == "ink-emerge"
+    script("document.querySelector('.desk').scrollIntoView({block:'start', behavior:'instant'})")
+    deadline = time.monotonic() + 24
+    while time.monotonic() < deadline:
+        if script("return parseInt(document.querySelector('[data-count]').textContent)") >= 3:
+            break
+        time.sleep(.5)
+    else:
+        raise RuntimeError("The live demo failed to advance in its visible tab")
+    print("LIVE PAGES OK: both languages, release pages, animation and automatic match update", flush=True)
     call("DELETE", prefix)
 main()
