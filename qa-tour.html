@@ -1,0 +1,59 @@
+<!doctype html><meta charset="utf-8"><title>Judo Pulse browser verification</title><style>body{margin:0}iframe{display:block;border:0;height:720px}</style><output id="result">RUNNING</output><iframe id="site" title="Site test"></iframe><script>
+(async () => {
+  const frame = document.querySelector('iframe');
+  const output = document.querySelector('output');
+  let checks = 0;
+  function verify(value, message) { if (!value) throw new Error(message); checks++; }
+  const loadPage = path => new Promise(resolve => { frame.onload = resolve; frame.src = path; });
+  try {
+    for (const language of ['fi','en']) {
+      const base = (language==='fi' ? '' : '/en') + '/judopulse/';
+      for (const width of [320,390,768,1440]) {
+        frame.style.width = width + 'px';
+        await loadPage(base);
+        const w = frame.contentWindow, d = frame.contentDocument;
+        const q = s => d.querySelector(s), all = s => [...d.querySelectorAll(s)];
+        const click = act => q('[data-do="'+act+'"]').click();
+        const count = () => parseInt(q('[data-count]').textContent);
+        verify(w.innerWidth===width, 'iframe width');
+        verify(d.documentElement.scrollWidth <= width+1, 'horizontal overflow '+width);
+        verify(w.getComputedStyle(q('body')).backgroundColor==='rgb(12, 14, 17)', 'dark theme');
+        const hero = q('.hero-media img');
+        await hero.decode();
+        verify(hero.currentSrc.endsWith(width<=680?'duel-ink-mobile.jpg':'duel-ink.jpg'), 'responsive hero');
+        verify(all('a[data-zoom]').length===12 && all('.mini-example').length===4, 'feature coverage');
+        for (const link of all('a[data-zoom]')) {
+          link.click();
+          const viewer=q('dialog');
+          verify(viewer.open && viewer.querySelector('strong').textContent===link.dataset.caption, 'open screenshot');
+          await viewer.querySelector('img').decode();
+          verify(viewer.querySelector('img').naturalWidth>300,'full screenshot');
+          viewer.querySelector('button').click();
+        }
+        verify(!q('.desk').hidden && count()===2 && q('.desk').clientWidth>240,'demo initialized');
+        verify(w.matchMedia('(prefers-reduced-motion: reduce)').matches,'motion preference');
+        verify(q('[data-do=pause]').textContent===(language==='fi'?'Jatka':'Resume'),'paused by default in reduced motion');
+        click('advance');verify(count()===3,'advance');
+        click('tab-queue');const mat=q('[data-filter=mat]');mat.value='2';mat.dispatchEvent(new w.Event('change',{bubbles:true}));
+        verify(all('.mat-group').length===1 && q('.mat-group h4').textContent==='Tatami 2','tatami filter');
+        click('tab-coach');const club=q('[data-filter=club]');club.value='Usva Dojo';club.dispatchEvent(new w.Event('change',{bubbles:true}));
+        verify(all('.fight strong').length>0 && all('.fight strong').every(x=>/Säde Puro|Kaisla Havu/.test(x.textContent)),'coach filter');
+        click('tab-athlete');const field=q('.desk-panel input');field.focus();field.value='Aava';field.dispatchEvent(new w.Event('input',{bubbles:true}));verify(all('.athlete-line').length===1 && d.activeElement===field,'search focus');
+        click('follow-0');verify(q('.desk-panel h4').textContent==='Aava Kajo','follow');
+        field.focus();click('advance');verify(d.activeElement===field && field.value==='Aava','preserve search focus on update');
+        click('tab-results');verify(all('.event-list ol li').length===4,'new results');
+        for(let i=4;i<12;i++)click('advance');
+        verify(count()===12 && q('[data-do=advance]').disabled,'finish');
+        click('reset');verify(count()===2 && q('[data-do=tab-queue]').getAttribute('aria-pressed')==='true','restart');
+        verify(q('.kicker a').pathname===base+'versions/0.84/','real release link');
+      }
+      await loadPage(base+'versions/0.84/');
+      verify(frame.contentDocument.querySelector('h1').textContent.includes('0.84'),'detail');
+      await loadPage(base+'versions/#release-0.72');
+      verify(frame.contentDocument.querySelectorAll('.release-entry').length===26,'history');
+      verify(!frame.contentDocument.querySelector('.release-permalink'),'no self links');
+    }
+    output.textContent='PASS '+checks;
+  } catch (error) { output.textContent='FAIL '+error.message+' '+frame.src; }
+})();
+</script>

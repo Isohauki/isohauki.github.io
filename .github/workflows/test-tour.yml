@@ -1,0 +1,25 @@
+name: Check Pulse website in Chrome
+on:
+  push:
+    branches: [qa/pulse-084-ink-tour]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test Finnish and English, 320 through 1440 pixels
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8210 --bind 127.0.0.1 >/tmp/pulse-http.log 2>&1 &
+          trap 'kill $! || true' EXIT
+          for i in {1..50}; do
+            if curl -fsS http://127.0.0.1:8210/qa-tour.html -o /dev/null; then break; fi
+            sleep 0.1
+          done
+          google-chrome --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --disable-background-networking --force-prefers-reduced-motion --window-size=1600,1000 --virtual-time-budget=120000 --dump-dom http://127.0.0.1:8210/qa-tour.html > /tmp/pulse-dom.html
+          grep -oE '<output[^>]*>[^<]*</output>' /tmp/pulse-dom.html
+          grep -qE '<output id="result">PASS [0-9]+</output>' /tmp/pulse-dom.html
