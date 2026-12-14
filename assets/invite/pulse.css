@@ -1,0 +1,41 @@
+@font-face{font-family:"Barlow Condensed";src:url(/assets/v84/BarlowCondensed-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@media screen{
+ :root{--accent:#bb2237;--night:#090e17;--page:min(73.75rem,90%);background:var(--night)}
+ body.invite{background:var(--night);isolation:isolate;color:#f8f6f1;position:relative}
+ .invite::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(90deg,#090e17f5,#090e1780 62%,#090e1799),linear-gradient(0deg,#090e17 10%,#090e17aa 48%,transparent 100%),url(/assets/v84tour/duel-ink.jpg) 55% 0 / cover}
+ .invite header{border-bottom:1px solid #ffffff25;background:#080d16f5}
+ .bar{padding-block:.72rem}
+ .brand{gap:.42rem;font:700 21px/.94 "Barlow Condensed",sans-serif;letter-spacing:.085em}
+ .brand b{color:#ff887a}
+ .brand img{width:50px;border-radius:0}
+ #share{border-color:#ff8c7c95;color:#ffaba0}
+ .lang{border:1px solid #ffffff51;border-radius:6px;padding:8px 12px}
+ .invite h1{font-family:"Barlow Condensed",sans-serif;font-size:clamp(3.1rem,6.45vw,6.1rem);line-height:.98;letter-spacing:-.02em}
+ .label,.label svg,.invite h1 em,.benefits svg,.benefits .demo,.developer a{color:#ff9284}
+ .label i{background:#ff7768}
+ .lead,.benefits li{color:#e1e6ef;text-shadow:0 1px 5px #090e17}
+ .benefits .demo{border-bottom:1px solid #ff887a75}
+ .signup{background:#fffaf3;border:0;border-top:5px solid #ff6458;border-radius:16px;box-shadow:0 24px 70px #0005}
+ .signup,dialog{color:var(--ink)}
+ .signup h2{font:700 clamp(2rem,3vw,2.65rem)/1.07 "Barlow Condensed",sans-serif;letter-spacing:-.01em}
+ .signup .cta{border-radius:7px}
+ footer{background:#080d16;border-block:1px solid #ffffff23;--ink:#fffbf5;--muted:#c8cdd7}
+ footer a:hover{color:#ff887a}
+ figure img{background:white}
+ @media(max-width:55rem){
+   :root{--page:min(39rem,90%)}
+   .invite::before{background:linear-gradient(180deg,#090e1740,#090e17 510px),linear-gradient(90deg,#090e17e0,#090e1720),url(/assets/v84tour/duel-ink.jpg) 70% 40px / auto 510px no-repeat}
+   .invite h1{font-size:clamp(3.1rem,11vw,5.25rem)}
+   .invite .brand img{width:42px}
+   .invite .brand{font-size:18px}
+   .invite .bar{padding-block:.5rem}
+   .invite .signup h2{font-size:2rem}
+ }
+ @media(max-width:370px){
+   .invite .brand{font-size:16px}
+   .invite .brand img{width:36px}
+   .invite .bar nav{gap:6px}
+   .invite .lang{padding-inline:6px}
+   .invite h1{font-size:12vw}
+ }
+}
