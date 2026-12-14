@@ -1,0 +1,227 @@
+/* Judo Pulse · invitation */
+:root {
+  --night: #090f19;
+  --ink: #12202f;
+  --muted: #465769;
+  --accent: #c91e39;
+  --line: #d7dfe7;
+  --page: min(71rem, 90%);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  line-height: 1.5;
+  background: white;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, ul, ol, figure { margin: 0 }
+body { overflow-wrap: anywhere; min-height: 100vh; display: flex; flex-direction: column }
+body > * { min-width: 0 }
+a { color: inherit; text-underline-offset: .21em }
+button, input { font: inherit; color: inherit }
+button { padding: 0; cursor: pointer; border: 0; background: none }
+button, nav a, .cta, .demo { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 44px }
+button, .demo, .cta, nav a, .brand { text-decoration: none; font-weight: 650 }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #0e7ce3; outline-offset: 3px }
+header :focus-visible { outline-color: #9acdff }
+[hidden] { display: none !important }
+svg { flex-shrink: 0 }
+.wrap { width: var(--page); margin-inline: auto }
+.bar, .layout, .bottom { container-type: inline-size }
+.signup { container-type: inline-size }
+.skip { position: absolute; background: white; color: var(--ink); padding: 12px; z-index: 1 }
+.skip:not(:focus) { transform: translateY(-130%) }
+header { background: var(--night); color: white; border-bottom: .3rem solid #db233e }
+.bar, .brand, nav, .label, .address, .dialog-head { display: flex; align-items: center }
+.bar, .dialog-head { justify-content: space-between; gap: 1rem }
+.bar { padding-block: 1rem; flex-wrap: wrap }
+.brand { gap: .7rem; font-size: 1.51rem; font-weight: 750; letter-spacing: -.025em; line-height: .96 }
+.brand b { display: block; color: #ff4359; font-weight: inherit }
+.brand img { width: 4.25rem; height: auto; border-radius: 21% }
+.bar nav { gap: clamp(.9rem, 2.4vw, 2rem); margin-left: auto; font-size: .94rem; flex-wrap: wrap }
+.lang { min-width: 44px }
+#share { border: 1px solid #667386; padding: .56rem 1rem; border-radius: .6rem }
+#share svg, .address svg, .demo svg:last-child, button.cta svg { width: 1.2rem }
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "intro signup" "benefits signup";
+  gap: 1.85rem clamp(2.6rem,6.6vw,6.35rem);
+  margin-block: auto;
+  padding-block: clamp(2.6rem,5.2vw,5.5rem);
+}
+.intro { grid-area: intro; align-self: end }
+.label { gap: .62rem; flex-wrap: wrap; font-size: .8rem; font-weight: 750; text-transform: uppercase; letter-spacing: .085em; line-height: 1.45 }
+.label svg { width: 1.65rem; height: 1.65rem; color: var(--accent) }
+.label i { height: .3rem; width: .3rem; border-radius: 50%; background: var(--accent) }
+h1 { margin: 1.15rem 0 1.6rem; font-weight: 700; font-size: clamp(2.5rem,5.9vw,4.75rem); line-height: 1.05; letter-spacing: -.036em }
+h1 em { font-style: normal; color: var(--accent); display: block }
+:lang(en) h1 { font-size: clamp(2.25rem,5.25vw,4.2rem) }
+.lead { color: var(--muted); font-size: clamp(1.09rem,1.58vw,1.3rem); max-width: 43ch; line-height: 1.55; text-wrap: pretty }
+.benefits { grid-area: benefits; align-self: start }
+ul, ol { list-style: none; padding: 0 }
+ul { display: grid; gap: 1rem }
+ul li { display: flex; align-items: flex-start; font-size: 1.0625rem; gap: 1rem; font-weight: 600 }
+ul svg { color: var(--accent); width: 1.45rem; height: 1.45rem; margin-top: .11em }
+.demo { margin-top: 1.55rem; color: #ae1830; font-size: 1rem }
+.demo svg:last-child { margin-left: .1rem }
+.signup {
+  grid-area: signup; align-self: center;
+  background: #f2f5f8; border: 1px solid #e4e9ef;
+  padding: clamp(1.65rem,3vw,2.7rem); padding-bottom: 1.2rem;
+  border-radius: 1.4rem;
+}
+h2 { line-height: 1.14; letter-spacing: -.037em; font-weight: 750; font-size: clamp(1.65rem,2.45vw,2.05rem) }
+.signup h2 { padding-bottom: 1.2rem; border-bottom: 1px solid var(--line) }
+ol { counter-reset: step; display: grid; gap: 1.35rem; padding-block: 1.45rem 1.7rem }
+ol li { display: grid; grid-template-columns: auto minmax(0,1fr); gap: .9rem; counter-increment: step }
+ol li::before {
+  content: counter(step); display: grid; place-items: center; width: 1.9rem; height: 1.9rem;
+  background: var(--accent); font-weight: 750; color: white; border-radius: 50%; line-height: 1;
+}
+h3 { font-weight: 700; font-size: 1.085rem; line-height: 1.32; letter-spacing: -.014em; padding-top: .15rem }
+ol p { margin-top: .24rem; color: var(--muted); font-size: .988rem; line-height: 1.47; text-wrap: pretty }
+.cta { background: var(--accent); color: white; border-radius: .7rem; width: 100%; padding: .95rem 1rem; font-size: 1.125rem; font-weight: 700; text-align: center; gap: .86rem; line-height: 1.35; min-height: 3.65rem; box-shadow: 0 4px 10px #ba13201a }
+.address { justify-content: center; margin-top: .45rem; color: var(--muted); font-size: .97rem; font-weight: 600 }
+.address button, #close { min-width: 44px; border-radius: .6rem }
+.address a { padding-block: .6rem; text-decoration: none }
+footer { border-top: 1px solid var(--line); background: #fbfcfd; border-bottom: .3rem solid var(--accent) }
+.bottom { display: grid; grid-template-columns: minmax(12rem,.85fr) minmax(0,2fr) auto; align-items: start; gap: clamp(2rem,4vw,4.5rem); padding: 1.9rem 0 1.4rem; color: var(--muted) }
+.developer { display: grid; justify-items: start; gap: .1rem; font-size: .96rem }
+.developer strong { font-size: 1.23rem; color: var(--ink); letter-spacing: -.02em }
+.developer a { color: #ad1830; font-weight: 650; margin-top: .3rem }
+.information { font-size: .9rem }
+.information p + p { margin-top: .55rem }
+.information nav { flex-wrap: wrap; gap: 0 1.5rem; color: var(--ink); margin-top: .2rem }
+.information nav a { text-decoration: underline; text-decoration-color: #8594a6 }
+figure { display: flex; gap: .7rem; align-items: center; text-align: left; font-size: .93rem; font-weight: 600; line-height: 1.36; color: var(--ink) }
+figure img { width: 7rem; height: auto; border: 1px solid #e0e5eb; border-radius: .5rem }
+dialog { width: min(92%,28rem); border: 0; border-radius: 1rem; color: inherit; padding: 1.4rem; margin: auto; box-shadow: 0 1.5rem 5rem #0003 }
+dialog::backdrop { background: #08111fc2 }
+dialog label { display: block; margin-top: 1rem; color: var(--muted) }
+dialog input { width: 100%; padding: .8rem; margin: .45rem 0 1rem; background: #f1f5f9; border: 1px solid #aeb9c4; border-radius: .45rem }
+dialog p:not(:empty) { margin-top: .8rem }
+.toast:not(:empty) { position: fixed; bottom: max(1.5rem,env(safe-area-inset-bottom)); inset-inline: 5%; width: fit-content; max-width: 90%; margin-inline: auto; padding: .8rem 1.25rem; color: white; background: var(--night); border-radius: .7rem; pointer-events: none }
+@media (hover: hover) {
+  #share:hover { border-color: white; background: #fff1 }
+  .cta:hover { background: #ab132c }
+  .demo:hover, .address a:hover, .bar a:not(.brand):hover { text-decoration: underline }
+  .address button:hover, #close:hover { background: #dfe6ec }
+  footer a:hover { color: var(--accent) }
+}
+@media (max-width: 65rem) {
+  .layout { column-gap: 2rem }
+  .signup { padding-inline: 1.35rem }
+  figure { flex-direction: column; gap: .4rem; text-align: center }
+  figcaption { max-width: 8rem }
+  .label { font-size: .75rem; letter-spacing: .055em; gap: .45rem }
+}
+@media (max-width: 55rem) {
+  :root { --page: min(39rem, 90%) }
+  .layout { grid-template-columns: minmax(0,1fr); grid-template-areas: "intro" "signup" "benefits"; padding-block: 2.3rem; gap: 1.75rem }
+  h1, :lang(en) h1 { font-size: clamp(2rem,10vw,4.5rem); margin: .75rem 0 1.1rem }
+  .bar { padding-block: .8rem }
+  .brand { font-size: 1.28rem; gap: .55rem }
+  .brand img { width: 3.5rem }
+  .bottom { grid-template-columns: minmax(0,1fr) auto; gap: 1.2rem }
+  .information { grid-area: 2 / 1 / 3 / -1 }
+  .signup { padding: 1.65rem 1.7rem 1.25rem; display: flex; flex-direction: column }
+  .action { order: -1; border-bottom: 1px solid var(--line); margin-bottom: 1.25rem; padding-bottom: .55rem }
+  .signup h2 { padding: 0; border: 0 }
+  .signup ol { padding-bottom: .45rem }
+  .signup h2 { font-size: 1.7rem }
+  .demo { margin-top: 1rem }
+}
+@media (max-width: 39rem) {
+  .bar { padding-block: .72rem; gap: .5rem }
+  .bar nav { gap: .46rem; font-size: .9rem }
+  .brand { font-size: 1.12rem; gap: .42rem }
+  .brand img { width: 3rem }
+  #share { padding: .48rem .7rem; gap: .45rem }
+  .about, figure { display: none }
+  .layout { padding-block: 1.65rem; gap: 1.35rem }
+  h1 { font-size: clamp(2rem,11.8vw,3.8rem) }
+  .label { font-size: clamp(.665rem,2.95vw,.75rem); gap: .43rem; letter-spacing: .049em }
+  .label svg { width: 1.38rem; height: 1.38rem }
+  .lead { font-size: 1.035rem; line-height: 1.47 }
+  .signup { padding: 1.2rem 1.05rem .85rem; border-radius: 1rem }
+  .signup h2 { font-size: 1.48rem }
+  .address { margin-top: .16rem }
+  .cta { min-height: 3.4rem; font-size: 1.06rem }
+  ol { gap: 1.08rem; padding: 1.1rem 0 .45rem }
+  ol li { gap: .7rem }
+  ol li::before { width: 1.65rem; height: 1.65rem; font-size: .935rem }
+  h3 { font-size: 1.024rem; padding-top: .05rem }
+  ol p { font-size: .96rem }
+  ul { gap: .95rem }
+  ul li { font-size: 1rem; gap: .72rem }
+  .bottom { grid-template-columns: minmax(0,1fr); padding: 1.6rem 0 .65rem }
+}
+@media (max-width: 22rem) {
+  .bar nav { gap: .1rem }
+  .brand { font-size: 1rem }
+  #share { padding-inline: .5rem }
+  .signup { padding: .82rem }
+  .label { letter-spacing: .025em; gap: .36rem }
+}
+/* Respond to the width left for the text after zoom and font scaling. */
+@container (max-width: 20em) {
+  .signup .cta, dialog .cta { padding-inline: .5rem; gap: .55rem }
+  .signup .cta { min-height: 3.25rem }
+  .signup ol { gap: 1.15rem }
+  .signup ol li { gap: .55rem }
+  .brand img { width: min(3rem, 16cqi) }
+  .brand { font-size: min(1.12rem, 6cqi) }
+  .bar nav { font-size: min(.9rem, 5cqi) }
+  #share { padding-inline: .62em; gap: .4em }
+  #share svg { width: 1.2em }
+}
+@container (max-width: 16em) {
+  .signup ol li { display: block }
+  .signup ol li::before { float: left; width: 1.4em; height: 1.4em; margin: .06em .46em 0 0 }
+  .signup ol p { clear: both }
+  .signup h2 { font-size: 1.32rem }
+  .signup .cta { padding: .6em .2em; font-size: 1rem }
+  .signup .cta svg { display: none }
+  .address { font-size: .9rem }
+  .address a { text-align: center }
+  .developer a { font-size: .92em }
+}
+@container (max-width: 12em) {
+  .signup ol li::before { float: none; margin-bottom: .35em }
+  .signup h3 { font-size: 1rem }
+  .address { flex-wrap: wrap }
+  .address a { padding-block: .4em 0 }
+  .signup h2 { font-size: 1.2rem }
+}
+@container (max-width: 27em) {
+  .intro h1 { font-size: min(12.5cqi, 3.7rem) }
+  :lang(en) .intro h1 { font-size: min(11.15cqi, 3.5rem) }
+  .intro .label { font-size: min(.75rem, 3.4cqi) }
+  .label svg { width: 2em; height: 2em }
+  .label { gap: .6em }
+  .label i { width: .4em; height: .4em }
+}
+@container (max-width: 23em) {
+  .signup { padding-inline: min(1rem, 4.8cqi) }
+  .bar .about { display: none }
+}
+@container (max-width: 19em) {
+  .signup { padding-block: .8rem }
+  .signup .action { padding-bottom: .3em }
+  .brand { gap: .35em }
+  .bar nav { gap: .18em }
+  .intro h1 { margin-block: .8rem }
+  .intro .lead { font-size: 1rem }
+}
+@media print {
+  #share, .address button, .lang, .demo, .skip, .toast, .about { display: none }
+  .wrap { width: 100% }
+  header { color: var(--ink); background: white }
+  .layout { display: block; padding-block: 1rem }
+  h1, :lang(en) h1 { font-size: 2.5rem }
+  h1 em { display: inline }
+  .signup { margin: 1rem 0; padding: 1rem }
+  .action { order: 0 }
+  .cta, ol li::before { color: var(--ink); background: none; border: 1px solid }
+  .bottom { grid-template-columns: 1fr 2fr auto; gap: 1.1rem }
+  figure { display: block }
+}
