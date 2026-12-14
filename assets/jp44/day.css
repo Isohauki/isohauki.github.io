@@ -322,9 +322,4 @@ main h2{font:700 clamp(2.6rem,4.7vw,4.9rem)/1.02 var(--display);letter-spacing:-
  .legal,.film-grid,.app-tour,.support-grid{display:block}
  main p,main h1 span,main h2,main a,main li,main strong{color:black!important}
 }
-.archive .detail-copy{max-width:76ch;padding:12px 0 64px;line-height:1.75;color:var(--subtitle)}
-.archive .note{font-weight:650;font-size:1rem;color:#ffa091;margin:0}
-.archive .detail-copy ul{padding-left:1.2em;margin-bottom:32px}
-.archive .detail-copy li{padding-left:.5em;margin-block:1em}
-.archive .detail-copy li::marker{color:var(--fire)}
 .privacy .mast-inner .brand:first-child:nth-last-child(2){margin-right:auto}
