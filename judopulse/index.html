@@ -4,9 +4,9 @@
     <div class="shell lead-grid">
       <p class="eyeline lead-kicker">Judo Pulse · Android</p>
       <div class="audience" role="group" aria-label="Valitse näkökulma">
-        <button type="button" aria-pressed="true" data-audience="queue" data-first="Milloin on" data-last="vuoroni?" data-intro="Näe tatami, vastustaja ja otteluväri yhdellä silmäyksellä. Saat halutessasi muistutuksen ennen ottelua.">Judoka</button>
+        <button type="button" aria-pressed="true" data-audience="track" data-first="Milloin on" data-last="vuoroni?" data-intro="Näe tatami, vastustaja ja otteluväri yhdellä silmäyksellä. Saat halutessasi muistutuksen ennen ottelua.">Judoka</button>
         <button type="button" aria-pressed="false" data-audience="coach" data-first="Mille tatamille" data-last="seuraavaksi?" data-intro="Näe oman seurasi judokat tatameittain. Tarkista, kuka ottelee nyt ja montako ottelua on vielä ennen seuraavan valmennettavasi vuoroa.">Valmentaja</button>
-        <button type="button" aria-pressed="false" data-audience="entries" data-first="Joko on" data-last="meidän vuoro?" data-intro="Ota oma judoka seurantaan. Näet otteluvuoron ja tatamin, ja voit saada muistutuksen myös puhelimen näytön ollessa lukittuna.">Vanhempi</button>
+        <button type="button" aria-pressed="false" data-audience="queue" data-first="Joko on" data-last="meidän vuoro?" data-intro="Ota oma judoka seurantaan. Näet otteluvuoron ja tatamin, ja voit saada muistutuksen myös puhelimen näytön ollessa lukittuna.">Vanhempi</button>
       </div>
       <div class="lead-words" aria-live="polite">
         <h1 id="headline">Milloin on <span>vuoroni?</span></h1>
@@ -88,32 +88,35 @@
     </div>
     <div class="picker">
       <div class="feature-list" role="group" aria-label="Sovellusnäkymät">
-      <a href="/assets/jp44/fi-queue.webp" data-screen="queue" data-description="Seuraa yhden tai kaikkien tatamien otteluita. Valitse oma judoka, niin näet hänen seuraavan vastustajansa ja julkaistun otteluvärin." aria-current="true">Ottelujono</a>
-      <a href="/assets/jp44/fi-coach.webp" data-screen="coach" data-description="Seuraa koko seuran otteluvuoroja tatameittain. Näet myös, jos kahden valmennettavan vuorot lähestyvät yhtä aikaa." >Valmentajanäkymä</a>
-      <a href="/assets/jp44/fi-entries.webp" data-screen="entries" data-description="Hae judokaa nimellä tai selaa osallistujia seuroittain ja sarjoittain ennen kilpailua." >Ilmoittautuneet</a>
-      <a href="/assets/jp44/fi-results.webp" data-screen="results" data-description="Tarkista sarjan sijoitukset ja julkaistut ottelut. Suurenna ottelukaavio ja seuraa judokan matkaa kierrokselta toiselle." >Tulokset ja kaaviot</a>
-      <a href="/assets/jp44/fi-judoka.webp" data-screen="judoka" data-description="Palaa aiempiin kilpailuihin ja mitaleihin. Tallenna judoka suosikiksi, niin löydät hänet helposti myös ensi kerralla." >Kilpailuhistoria</a>
-      <a href="/assets/jp44/fi-compare.webp" data-screen="compare" data-description="Ovatko nämä judokat kohdanneet aiemmin? Voit verrata kahta judokaa, kun molemmat ovat kilpailleet vähintään U15-tasolla." >Kohtaamiset</a>
-      <a href="/assets/jp44/fi-club.webp" data-screen="club" data-description="Hae seuraa nimellä tai avaa se suosikeista. Näet tallennetut tulokset heti ja voit tarkistaa koko kilpailuhistorian." >Seurakeskus</a>
-      <a href="/assets/jp44/fi-home.webp" data-screen="home" data-description="Kilpailupäivänä pääset suoraan käynnissä olevaan kisaan. Kisojen välissä voit selata tulevia kilpailuja." >Tumma teema</a>
-      <a href="/assets/jp44/fi-light.webp" data-screen="light" data-description="Valitse vaalea ulkoasu ja etsi judoka, seura tai kilpailu suoraan aloitusnäkymästä." >Vaalea teema</a>
+      <a href="/assets/jp54/fi-track.webp" data-screen="track" data-description="Montako ottelua on vielä ennen omaa vuoroa? Näet tatamin, vastustajan ja otteluvärin heti, kun järjestäjä on julkaissut tiedot." aria-current="true">Oma judoka</a>
+      <a href="/assets/jp54/fi-coach.webp" data-screen="coach" data-description="Seuraa oman seuran otteluvuoroja eri tatameilla ja huomaa, jos kaksi valmennettavaasi on menossa ottelemaan yhtä aikaa.">Valmentajanäkymä</a>
+      <a href="/assets/jp54/fi-queue.webp" data-screen="queue" data-description="Valitse yksi tatami tai seuraa kaikkia. Voit avata myös videolähetyksen, jos järjestäjä on julkaissut linkin.">Ottelujono</a>
+      <a href="/assets/jp54/fi-search.webp" data-screen="search" data-description="Etsi judoka, seura tai tilasto. Viimeksi katsotut -luettelosta voit palata suoraan viiden viimeksi avaamasi judokan tai seuran tietoihin.">Haku</a>
+      <a href="/assets/jp54/fi-judoka.webp" data-screen="judoka" data-description="Vaihda kisavuotta yhdellä napautuksella. Kilpailut, ottelut ja mitalit päivittyvät samalla kertaa. Koko ura näyttää kaikki jo haetut tulokset.">Judokan tiedot</a>
+      <a href="/assets/jp54/fi-stats.webp" data-screen="stats" data-description="Valitse tilasto ja ajanjakso. Napauta esimerkiksi ipponien määrää, niin näet, mistä kilpailuista ne kertyivät.">Tilastohaku</a>
+      <a href="/assets/jp54/fi-club.webp" data-screen="club" data-description="Avaa seurasi tulokset, katso mitalit ja tutki kilpailuja vuosittain. Voit päivittää seuran historian samasta näkymästä.">Seurat</a>
+      <a href="/assets/jp54/fi-compare.webp" data-screen="compare" data-description="Ovatko judokat kohdanneet aiemmin? Voit verrata tuloksia, kun molemmat ovat kilpailleet vähintään U15-tasolla.">Kohtaamiset</a>
+      <a href="/assets/jp54/fi-entries.webp" data-screen="entries" data-description="Etsi judokaa nimellä tai selaa osallistujia seuroittain ja sarjoittain ennen kilpailua.">Ilmoittautuneet</a>
+      <a href="/assets/jp54/fi-results.webp" data-screen="results" data-description="Tarkista sarjan sijoitukset ja julkaistut ottelut. Suurenna ottelukaavio ja seuraa judokan matkaa kierrokselta toiselle.">Tulokset ja kaaviot</a>
+      <a href="/assets/jp54/fi-home.webp" data-screen="home" data-description="Kilpailupäivänä pääset suoraan käynnissä olevaan kisaan. Kisojen välissä voit selata tulevia kilpailuja.">Tumma teema</a>
+      <a href="/assets/jp54/fi-light.webp" data-screen="light" data-description="Valitse vaalea ulkoasu ja etsi judoka, seura tai kilpailu suoraan etusivulta.">Vaalea teema</a>
       </div>
       <div class="screen-summary" aria-live="off">
-        <h3>Ottelujono</h3>
-        <p>Seuraa yhden tai kaikkien tatamien otteluita. Valitse oma judoka, niin näet hänen seuraavan vastustajansa ja julkaistun otteluvärin.</p>
+        <h3>Oma judoka</h3>
+        <p>Montako ottelua on vielä ennen omaa vuoroa? Näet tatamin, vastustajan ja otteluvärin heti, kun järjestäjä on julkaissut tiedot.</p>
       </div>
     </div>
     <div class="handset gallery-device">
-      <a class="case" data-surface href="/assets/jp44/fi-queue.webp" data-zoom data-caption="Ottelujono" aria-label="Suurenna kuva · Ottelujono">
-        <img width="780" height="1630" src="/assets/jp44/fi-queue.webp" alt="Ottelujono" loading="lazy">
+      <a class="case" data-surface href="/assets/jp54/fi-track.webp" data-zoom data-caption="Oma judoka" aria-label="Suurenna kuva · Oma judoka">
+        <img width="780" height="1630" src="/assets/jp54/fi-track.webp" alt="Oma judoka" loading="lazy">
         <span aria-hidden="true" class="expand-image"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v6h6M14 4h6v6M20 4l-6 6M4 20l6-6"/></svg></span>
       </a>
       <div class="transport" role="group" aria-label="Kuvien ohjaus" hidden>
-  <div class="reel-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="reel-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <button type="button" data-dir="-1" aria-label="Edellinen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"/></svg></button>
   <button type="button" data-toggle aria-label="Pysäytä"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path class="stop-bars" d="M5 3h3.5v14H5zM12 3h3.5v14H12z"/><path class="go-triangle" d="M5 2l12 8-12 8z"/></svg></button>
   <button type="button" data-dir="1" aria-label="Seuraava"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5l7 7-7 7"/></svg></button>
-  <span data-count>01 / 09</span>
+  <span data-count>01 / 12</span>
 </div>
     </div>
   </section>
@@ -121,12 +124,12 @@
     <div class="shell results-inner">
       <div>
         <p class="eyeline">Historia ja tilastot</p>
-        <h2>Kuka oli vastassa viimeksi?</h2>
+        <h2>Miten kisavuosi meni?</h2>
       </div>
       <div id="profiles" class="explain">
-        <p id="feature-judokat">Avaa judokan kilpailuhistoria. Kun molemmat judokat ovat kilpailleet vähintään U15-tasolla, voit verrata heidän tuloksiaan valitulta ajalta.</p>
-        <p id="feature-seurat">Kuka keräsi eniten ipponeita? Valitse ajanjakso ja selaa tilastoja 20 riviä kerrallaan tai hae judokaa tai seuraa nimellä. Napauta judokan tulosta, niin näet, mistä se koostuu.</p>
-        <div class="ways"><a class="guide" data-open="compare" href="#features">Vertaa judokoita ↑</a><a class="guide" data-open="club" href="#features">Tutustu seurakeskukseen ↑</a></div>
+        <p id="feature-judokat">Avaa judokan tiedot ja napauta vuotta. Näet saman tien sen vuoden kilpailut, ottelut ja mitalit. Voit myös rajata näkymän viimeiseen 12 kuukauteen tai katsoa kaikki jo haetut tulokset.</p>
+        <p id="feature-seurat">Missä kisoissa ipponit syntyivät? Napauta tulosta tilastolistalla ja avaa erittely. Voit käydä välissä judokan tai seuran sivulla ja jatkaa samasta kohdasta.</p>
+        <div class="ways"><a class="guide" data-open="judoka" href="#features">Katso judokan tiedot ↑</a><a class="guide" data-open="stats" href="#features">Tutustu tilastohakuun ↑</a></div>
       </div>
     </div>
   </section>
@@ -150,7 +153,7 @@
         <p class="eyeline">Suljettu testi Suomessa</p>
         <h2>Näin pääset mukaan</h2>
         <p>Testi on maksuton. Tarvitset Android-puhelimen ja Google-tilin. Pysythän mukana vähintään 14 päivää.</p>
-        <a class="edition" href="/judopulse/versions/#heading-0.87.3">Nykyinen versio · 0.87.3 (koonti 53) ↗</a>
+        <a class="edition" href="/judopulse/versions/#heading-0.87.4">Nykyinen versio · 0.87.4 (koonti 54) ↗</a>
       </div>
       <div>
         <ol><li>Lähetä kehittäjälle käyttämäsi Google-tilin sähköpostiosoite. Tarkista Play Kaupasta, mikä tili on käytössä.</li><li>Kun osoitteesi on lisätty testaajalistalle, avaa kehittäjältä saamasi testilinkki samalla Google-tilillä.</li><li>Liity testaajaksi ja seuraa kutsulinkin asennusohjeita.</li></ol>
@@ -165,6 +168,8 @@
     <div><details><summary>Mistä kilpailutiedot tulevat?</summary><p>Tiedot perustuvat Judokisa.fi:n julkisiin kilpailutietoihin. Sovelluksen mukana tulee vuosien 2025 ja 2026 tarkistettu kilpailuindeksi. Verkkoyhteydellä sovellus tarkistaa myös kilpailukalenterin. Ottelujärjestys voi muuttua. Seuraa kisapaikalla myös järjestäjän kuulutuksia.</p></details>
 <details><summary>Miten saan muistutuksen myös kelloon?</summary><p>Salli Judo Pulsen ilmoitukset puhelimessa ja laita ottelumuistutukset päälle sovelluksen asetuksista. Salli ilmoitusten välitys myös kellon kumppanisovelluksessa. Toiminta riippuu kellosta ja sen asetuksista.</p></details>
 <details><summary>Tarvitsenko käyttäjätilin?</summary><p>Sovellus toimii ilman kirjautumista. Google-tilin osoite tarvitaan suljetun testin käyttöoikeuteen.</p></details>
+<details><summary>Miksi judokaa ei näy sijoituslistalla?</summary><p>Henkilötilastot näkyvät U13-tasolta alkaen. Sijoituslistat ja vertailut avautuvat U15-tasolla. Yksikin vahvistettu osallistuminen riittää koko historiaan. <a href="/judopulse/support/#breakdown">Lue lisää ikäsarjoista</a>.</p></details>
+<details><summary>Miten palaan viimeksi katsomiini tietoihin?</summary><p>Haussa näet enintään viisi viimeksi katsomaasi judokaa tai seuraa. Valitse nimi avataksesi tiedot. Voit tyhjentää luettelon erikseen valitsemalla <strong>Tyhjennä lista</strong>.</p></details>
 <details><summary>Mitä tietoja voin poistaa?</summary><p>Voit valita puhelimeen tallennettujen salattujen kilpailutietojen säilytysajan tai poistaa tallennetut tiedot asetuksista. Asennuspaketin kilpailuindeksi säilyy. Siihen sisältyviä nimiä ja ottelutietoja voi lukea myös suoraan paketista.</p></details><details><summary>Voinko katsoa otteluita videolta?</summary><p>Voit avata tatamin lähetyksen sovelluksessa, jos järjestäjä on julkaissut videolinkin.</p></details>
 <details><summary>Millä kielillä sovellus toimii?</summary><p>Voit käyttää sovellusta suomeksi, ruotsiksi, englanniksi, viroksi tai venäjäksi. Myös tekstikokoa ja animaatioita voi säätää.</p></details>
 <details><summary>Voinko osallistua iPhonella?</summary><p>Suljettu testi on tällä hetkellä tarkoitettu Android-puhelimille Suomessa. Voit katsoa kisademon myös iPhonen selaimella.</p></details></div>
@@ -173,6 +178,6 @@
 <dialog class="viewer" aria-labelledby="viewer-label">
   <div class="viewer-bar"><strong id="viewer-label"></strong><button type="button">Sulje ×</button></div>
   <img alt="">
-  <p>Kuva versiosta 0.86.4 · Kuvitteellinen kilpailu ja osallistujat</p>
+  <p>Judo Pulse 0.87.4 · Kuvitteelliset kilpailut ja osallistujat</p>
 </dialog>
 <footer class="foot"><div class="shell"><div class="foot-top"><a class="brand" href="/judopulse/" aria-label="Judo Pulse"><img src="/assets/judo-pulse.png" alt="" width="50" height="50"><span class="wordmark">JUDO<br><b>PULSE</b></span></a><nav aria-label="Alatunniste"><a href="/judopulse/versions/">Versiohistoria</a><a href="/judopulse/testaajaksi/">Liity testaajaksi</a><a href="/judopulse/support/">Tuki</a><a href="/judopulse/privacy/">Tietosuoja</a><a href="https://judokisa.fi/">Judokisa.fi ↗</a></nav></div><small>Melkoisohauki Labs · Judo Pulse Androidille · Logon kuvituksessa on käytetty tekoälyä.</small></div></footer></body></html>
